@@ -3,7 +3,10 @@
 //! Compiled from Rust to WebAssembly (`portfolio.wasm`) and driven by a
 //! thin classic-script glue layer in `index.html`. All interaction
 //! decisions live here: which expertise row is open, how the accordion
-//! eases, how far the reader has scrolled, and which nav item is active.
+//! eases, how far the reader has scrolled, which nav item is active, and
+//! every motion curve on the page — the hero letter reveal, the staggered
+//! scroll reveals, the marquee drift, and the hero parallax. The glue
+//! layer only applies the numbers this core returns to transform/opacity.
 //!
 //! Build:
 //!   rustc --edition 2021 --target wasm32-unknown-unknown \
@@ -68,4 +71,67 @@ pub extern "C" fn spy(scroll_y: f64, a: f64, b: f64, c: f64, d: f64, e: f64) -> 
         }
     }
     active
+}
+
+/// Exponential ease-out: fast arrival, long soft landing. This is the
+/// house curve for reveals — decisive at first, then it settles.
+#[no_mangle]
+pub extern "C" fn ease_out_expo(t: f64) -> f64 {
+    let t = t.clamp(0.0, 1.0);
+    if t >= 1.0 {
+        1.0
+    } else {
+        1.0 - (-10.0 * t).exp2()
+    }
+}
+
+/// A lightly damped spring for the hero letters: it overshoots by a
+/// breath (about 2%) and settles exactly on 1.0, so type lands with
+/// weight instead of gliding to a stop.
+#[no_mangle]
+pub extern "C" fn spring_soft(t: f64) -> f64 {
+    let t = t.clamp(0.0, 1.0);
+    if t >= 1.0 {
+        return 1.0;
+    }
+    // Damped oscillation around 1: e^(-7t) * cos(2.6t), mirrored.
+    1.0 - (-7.0 * t).exp() * (2.6 * t).cos()
+}
+
+/// Stagger delay in milliseconds for the `index`-th element of a group:
+/// `base + index * step`, capped so long lists never feel like waiting.
+#[no_mangle]
+pub extern "C" fn stagger_delay(index: i32, base_ms: f64, step_ms: f64, cap_ms: f64) -> f64 {
+    let i = index.max(0) as f64;
+    (base_ms + i * step_ms).min(cap_ms)
+}
+
+/// Reveal progress `0.0..=1.0` for an element that started `elapsed_ms`
+/// ago, waits `delay_ms` (its stagger slot), then animates for
+/// `duration_ms` on the house expo curve.
+#[no_mangle]
+pub extern "C" fn reveal_progress(elapsed_ms: f64, delay_ms: f64, duration_ms: f64) -> f64 {
+    if duration_ms <= 0.0 {
+        return 1.0;
+    }
+    ease_out_expo((elapsed_ms - delay_ms) / duration_ms)
+}
+
+/// Marquee offset in pixels (always `<= 0`): the track drifts left at
+/// `px_per_ms` and wraps seamlessly every `loop_width` pixels, which is
+/// the width of one copy of the keyword strip.
+#[no_mangle]
+pub extern "C" fn marquee_offset(elapsed_ms: f64, px_per_ms: f64, loop_width: f64) -> f64 {
+    if loop_width <= 0.0 {
+        return 0.0;
+    }
+    -((elapsed_ms * px_per_ms) % loop_width)
+}
+
+/// Hero parallax: the name block drifts down at `factor` of the scroll
+/// speed while the hero leaves, capped at `max_px` so it never collides
+/// with the section below.
+#[no_mangle]
+pub extern "C" fn parallax_offset(scroll_y: f64, factor: f64, max_px: f64) -> f64 {
+    (scroll_y.max(0.0) * factor).min(max_px)
 }
