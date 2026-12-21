@@ -1,447 +1,607 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A.Rzky | Welcome </title>
-    <link rel="icon" type="image/png" href="img/my.jpeg">
-    <link rel="stylesheet" href="style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Ahmad Rizky — Full Stack Web Developer and AI Integration Specialist at Humble Baker. Custom ERP systems, n8n automation, AI OCR pipelines, and Laravel, Java, and Python backends.">
+<link rel="icon" href="data:,">
+<title>Ahmad Rizky — Full Stack Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#050505;
+    --ink:#111110;
+    --paper:#f4f4f2;
+    --white:#f2f2f0;
+    --grey:#a8a8a4;
+    --grey-dark:#5c5c59;
+    --line-dark:#2b2b29;
+    --line-light:#d8d8d4;
+    --serif:"Cormorant Garamond",Georgia,serif;
+    --sans:"Archivo",-apple-system,"Segoe UI",sans-serif;
+    --pad:20px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--black);color:var(--white);
+    font-family:var(--sans);font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--white);color:var(--black)}
+  a{color:inherit}
+  a:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
-    <header class="l-header">
-        <nav class="nav bd-grid">
-            <div>
-                
-                 <a href="#" class="nav-logo">A.Rzky</a>
-            </div>
+  /* reading progress — width computed by the Rust/WASM core */
+  .progress{
+    position:fixed;top:0;left:0;right:0;height:2px;z-index:50;
+    background:var(--white);transform:scaleX(0);transform-origin:0 50%;
+    pointer-events:none;
+  }
 
-            <div class="nav-menu" id="nav-menu">
-                <ul class="nav-list">
-                    <li class="nav-item"><a href="#home" class="nav-link active">Home</a></li>
-                    <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                    <li class="nav-item"><a href="#skills" class="nav-link">Skills</a></li>
-                    <li class="nav-item"><a href="#portfolio" class="nav-link">Portfolio</a></li>
-                    <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-            </div>
+  /* ---------- slim sticky header (one row, every width) ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    display:flex;align-items:center;gap:14px;
+    min-height:56px;padding:0 18px;
+    background:rgba(5,5,5,.97);border-bottom:1px solid var(--line-dark);
+  }
+  .mark{
+    font-family:var(--serif);font-size:18px;letter-spacing:.3em;flex:none;
+    text-decoration:none;display:inline-flex;align-items:center;min-height:48px;
+  }
+  nav{
+    flex:1;display:flex;justify-content:flex-end;
+    gap:clamp(12px,3.4vw,18px);
+  }
+  nav a{
+    text-decoration:none;font-size:13px;font-weight:500;color:var(--grey);
+    min-height:52px;display:inline-flex;align-items:center;padding:0 1px;
+    white-space:nowrap;
+    border-bottom:1px solid transparent;margin-bottom:-1px;
+  }
+  nav a:hover{color:var(--white)}
+  nav a.active{color:var(--white);border-bottom-color:var(--white)}
+  /* on phones the name itself is the hero, so the monogram steps aside
+     and the five nav links get the full width to breathe */
+  @media (max-width:640px){
+    .mark{display:none}
+    nav{justify-content:space-between;gap:8px}
+    nav a{font-size:13.5px}
+  }
+  @media (max-width:359px){
+    .topbar{padding:0 14px}
+    nav a{font-size:12.5px}
+  }
 
-            <div class="nav-toggle" id="nav-toggle">
-                <i class='bx bx-menu'></i>
-            </div>
-        </nav>
-        
-    </header>
-    <main class="l-main">
-        <section class="home" id="home" style="position:relative;overflow:hidden;min-height:100vh;">
-            <video autoplay muted loop playsinline style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-1;">
-                <source src="video/Video.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-            <div class="home-container bd-grid" style="position:relative;z-index:1;">
-                <h1 class="home-title"><span>A.</span><br>Rzky</h1>
-                <span class="typing-effect" style="font-size:1.2rem;color:#fff;font-weight:500;margin-left:18px;vertical-align:middle;"></span>
-                <script>
-                const roles = ["Web Developer", "UI/UX Designer", "Freelancer"];
-                const typingElem = document.querySelector('.typing-effect');
-                let roleIdx = 0, charIdx = 0, isDeleting = false;
-
-    function typeEffect() {
-    const currentRole = roles[roleIdx];
-    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-*/^√∑∏∫';
-    
-    if (!isDeleting) {
-        let displayText = '';
-        
-        for (let i = 0; i < charIdx; i++) {
-            if (i === charIdx - 1) {
-               
-                const mathExpr = [
-                    `${Math.floor(Math.random() * 10)}+${Math.floor(Math.random() * 10)}`,
-                    `${Math.floor(Math.random() * 10)}×${Math.floor(Math.random() * 10)}`,
-                    `√${Math.floor(Math.random() * 100)}`,
-                    `${Math.floor(Math.random() * 10)}²`,
-                    `∑${Math.floor(Math.random() * 10)}`
-                ];
-                displayText += mathExpr[Math.floor(Math.random() * mathExpr.length)];
-            } else {
-                
-                displayText += currentRole[i];
-            }
-        }
-        
-       
-        if (charIdx < currentRole.length) {
-            displayText += characters.charAt(Math.floor(Math.random() * characters.length));
-        }
-        
-        typingElem.textContent = '|' + displayText;
-        charIdx++;
-        
-        if (charIdx > currentRole.length) {
-           
-            typingElem.textContent = '|' + currentRole;
-            isDeleting = true;
-            setTimeout(typeEffect, 500);
-        } else {
-            setTimeout(typeEffect, Math.random() * 100 + 50);
-        }
-        } else {
-       
-        let displayText = currentRole.slice(0, charIdx);
-        if (charIdx > 0) {
-            const mathSymbols = '+-*/^√∑∏∫';
-            displayText += mathSymbols.charAt(Math.floor(Math.random() * mathSymbols.length));
-        }
-        
-        typingElem.textContent = '|' + displayText;
-        charIdx--;
-        
-        if (charIdx <= 0) {
-            isDeleting = false;
-            roleIdx = (roleIdx + 1) % roles.length;
-            typeEffect();
-        } else {
-            setTimeout(typeEffect, Math.random() * 30 + 30);
-        }
+  /* ---------- hero: typography only, banner-style ---------- */
+  .hero{
+    min-height:calc(100svh - 56px);
+    display:flex;align-items:center;justify-content:center;
+    padding:64px var(--pad) 72px;text-align:center;
+    background:
+      radial-gradient(130% 90% at 50% 0%,#171716 0%,#0a0a09 52%,var(--black) 100%);
+    border-bottom:1px solid var(--line-dark);
+  }
+  .hero-inner{
+    width:min(100%,1020px);
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .hero h1{
+    margin:0;padding-left:.14em;
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(56px,16vw,72px);line-height:1.04;
+    letter-spacing:.14em;text-transform:uppercase;
+  }
+  .hero h1 .line{display:block}
+  @media (prefers-reduced-motion:no-preference){
+    .hero h1 .line{animation:settle 1.6s cubic-bezier(.22,.61,.21,1) both}
+    .hero h1 .line:nth-child(2){animation-delay:.18s}
+    @keyframes settle{
+      from{opacity:0;letter-spacing:.28em;transform:translateY(10px)}
+      to{opacity:1;letter-spacing:.14em;transform:none}
     }
-}
-                
-               
-                typeEffect();
-                </script>
-                <style>
-                .home-title {
-                    display: inline-block;
-                    vertical-align: middle;
-                    margin-right: 0;
-                }
-                .typing-effect {
-                    display: inline-block;
-                    vertical-align: middle;
-                    letter-spacing: 1px;
-                    background: none;
-                    border-radius: 0;
-                    padding: 0 8px;
-                    box-shadow: none;
-                    margin-top: 0;
-                    min-width: 120px;
-                    color: #fff !important;
-                }
-                @media (max-width: 600px) {
-                    .typing-effect {
-                        font-size: 1rem;
-                        padding: 0 6px;
-                        min-width: 80px;
-                    }
-                }
-                </style>
-                <div class="home-scroll">
-                    <a href="#about" class="home-scroll-link"><i class='bx bx-up-arrow-alt'></i>SCROLL DOWN</a>
-                </div>
-                
-            </div>
-        </section>
-    
+  }
+  .hero-rule{width:96px;height:1px;background:#6f6f6c;margin:32px auto 26px}
+  .role{margin:0;font-size:16.5px;font-weight:500;line-height:1.55;max-width:36ch}
+  .role span{color:var(--grey);font-weight:400}
+  .hero .linkedin-link{width:min(100%,320px);margin-top:34px;background:transparent}
+  .hero-note{margin:24px 0 0;color:var(--grey);font-size:15px;line-height:1.65;max-width:42ch}
+  .linkedin-link{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:54px;border:1px solid #555552;padding:10px 20px;
+    text-decoration:none;font-size:15px;font-weight:500;
+    background:rgba(5,5,5,.55);
+  }
+  .linkedin-link:hover,.linkedin-link:active{border-color:var(--white);background:var(--white);color:var(--black)}
+  .linkedin-link svg{width:16px;height:16px;flex:none}
 
-        <section class="about section" id="about">
-            <h2 class="section-title">About me</h2>
+  /* ---------- shared section layout ---------- */
+  section{padding:64px var(--pad);scroll-margin-top:70px}
+  .wrap{max-width:1240px;margin:0 auto}
+  h2{
+    font-family:var(--serif);font-weight:400;margin:0;
+    font-size:clamp(34px,9vw,44px);line-height:1.1;letter-spacing:.01em;
+  }
+  .section-head p{margin:14px 0 0;max-width:56ch}
 
-            <div class="about-container bd-grid" style="justify-content:center;align-items:center;">
-                <div class="about-img" style="width:140px;height:140px;aspect-ratio:1/1;overflow:hidden;border-radius:90%;box-shadow:0 2px 12px rgba(0,0,0,0.08);margin:auto;display:flex;align-items:center;justify-content:center;">
-                    <img src="img/my.jpeg" alt="Me" style="width:130%;height:130%;object-fit:cover;border-radius:30%;display:block;">
-                </div>
+  /* ---------- about ---------- */
+  .about{background:var(--paper);color:var(--ink)}
+  .about .statement{
+    font-family:var(--serif);font-size:clamp(28px,7.6vw,36px);
+    line-height:1.3;font-weight:400;margin:0 0 24px;
+  }
+  .about-body p{margin:0 0 16px;color:#333331;max-width:58ch}
+  .about-body p strong{color:var(--ink);font-weight:600}
+  .facts{margin:26px 0 0;padding:0;list-style:none;border-top:1px solid var(--line-light)}
+  .facts li{
+    display:flex;justify-content:space-between;gap:20px;
+    padding:14px 0;border-bottom:1px solid var(--line-light);font-size:15px;
+  }
+  .facts li span:first-child{color:var(--grey-dark);flex:none}
+  .facts li span:last-child{font-weight:500;text-align:right}
 
-                <div>
-                    <h2 class="about-subtitle">A.Rzky</h2>
-                    <span class="about-profession">Web Designer</span>
-                    <p class="about-text">Hi, I'm Rzky, a passionate web developer and designer dedicated to creating clean, modern, and responsive websites. With a focus on user experience and performance, I build digital solutions that are visually appealing and intuitive. I'm ready to contribute your company.</p>
+  /* ---------- expertise ---------- */
+  .expertise{background:var(--black)}
+  .expertise .section-head p{color:var(--grey)}
+  .rows{margin-top:34px;border-top:1px solid var(--line-dark)}
+  details.row{border-bottom:1px solid var(--line-dark)}
+  details.row summary{
+    list-style:none;cursor:pointer;
+    display:grid;grid-template-columns:34px minmax(0,1fr) 40px;
+    gap:6px 12px;align-items:center;
+    padding:20px 0;min-height:44px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  details.row summary::-webkit-details-marker{display:none}
+  .row-index{font-size:13px;color:var(--grey-dark);letter-spacing:.08em}
+  .row-title{font-family:var(--serif);font-size:25px;font-weight:400;line-height:1.18}
+  .row-lede{grid-column:2;color:var(--grey);font-size:15px;line-height:1.55;max-width:52ch}
+  .row-toggle{
+    grid-column:3;grid-row:1 / span 2;justify-self:end;
+    width:40px;height:40px;border:1px solid #3d3d3a;border-radius:50%;
+    position:relative;align-self:center;
+  }
+  .row-toggle::before,.row-toggle::after{
+    content:"";position:absolute;background:var(--grey);left:50%;top:50%;
+  }
+  .row-toggle::before{width:14px;height:1px;transform:translate(-50%,-50%)}
+  .row-toggle::after{width:1px;height:14px;transform:translate(-50%,-50%);transition:transform .25s ease,opacity .25s ease}
+  details.row[open] .row-toggle{border-color:#6f6f6c}
+  details.row[open] .row-toggle::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+  details.row summary:hover .row-title{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+  .row-body{padding:0 0 26px 46px}
+  .row-body.animating{overflow:hidden;padding-bottom:0}
+  .row-detail{max-width:58ch}
+  .row-detail p{margin:0 0 12px;color:#d6d6d2}
+  .stack{margin:0;color:var(--grey);font-size:14.5px}
+  .stack b{color:var(--white);font-weight:500}
 
-                    <div class="about-social">
-                        <a href="https://www.linkedin.com/in/ahmad-rizky-57236b158?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" rel="noopener" class="about-social-icon"><i class='bx bxl-linkedin'></i></a>
-                        <a href="mailto:contact@ahrzky.xyz" class="about-social-icon" title="Email"><i class='bx bx-envelope'></i></a>
-                        <a href="https://www.instagram.com/ahrzky.xyz?igsh=YmZtNmd2N2dpZTI=" target="_blank" rel="noopener" class="about-social-icon"><i class='bx bxl-instagram'></i></a>
-                    </div>
-                </div>   
-            </div>
-        </section>
+  /* ---------- tooling ---------- */
+  .tooling{background:#0d0d0c;border-top:1px solid var(--line-dark)}
+  .tooling .section-head p{color:var(--grey)}
+  .tool-groups{margin-top:34px;display:grid;gap:38px}
+  .tool-group h3{
+    font-family:var(--serif);font-weight:400;font-size:26px;margin:0 0 6px;line-height:1.2;
+  }
+  .tool-group>p{color:var(--grey);font-size:14.5px;margin:0 0 18px;max-width:38ch}
+  .tool-group ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line-dark)}
+  .tool-group li{
+    padding:13px 0;border-bottom:1px solid var(--line-dark);
+    font-size:15.5px;display:flex;justify-content:space-between;gap:16px;
+  }
+  .tool-group li span:last-child{color:var(--grey);font-size:13.5px;text-align:right;padding-top:2px}
 
-        <section class="skills section" id="skills">
-            <h2 class="section-title">Skills</h2>
+  /* ---------- credentials ---------- */
+  .credentials{background:var(--paper);color:var(--ink)}
+  .cred-list{margin-top:30px;border-top:1px solid var(--line-light)}
+  .cred{padding:24px 0;border-bottom:1px solid var(--line-light)}
+  .cred h3{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 8px;line-height:1.15}
+  .cred p{margin:0;color:#444441;max-width:52ch}
 
-            <div class="skills-container bd-grid">
-                <div class="skills-box">
-                    <h3 class="skils-subtitle">Development</h3>
+  /* ---------- contact ---------- */
+  .contact{background:var(--black);padding-bottom:48px}
+  .contact .big{
+    font-family:var(--serif);font-weight:300;text-transform:uppercase;
+    letter-spacing:.12em;font-size:clamp(42px,12vw,60px);line-height:1.1;margin:0;
+  }
+  .contact p{color:var(--grey);max-width:52ch;margin:20px 0 26px}
+  .contact .linkedin-link{background:transparent}
+  footer{
+    border-top:1px solid var(--line-dark);
+    padding:22px var(--pad) 30px;
+    display:flex;flex-direction:column;gap:2px;
+    color:var(--grey);font-size:13.5px;
+  }
+  footer a{padding:6px 0;min-height:44px;display:inline-flex;align-items:center}
+  .footer-rust{color:var(--grey-dark);font-size:12.5px}
+  .footer-rust a{min-height:44px;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
 
-                    <span class="skills-name"><i class='bx bxl-html5'></i> HTML</span>
-                    <span class="skills-name"><i class='bx bxl-css3'></i> CSS</span>
-                    <span class="skills-name"><i class='bx bxl-javascript'></i> JAVASCRIPT</span>
-                    <span class="skills-name"><i class='bx bxl-sass'></i> SCSS</span>
-                    <span class="skills-name"><i class='bx bxl-react'></i> REACT</span>
-                    <span class="skills-name"><i class='bx bxl-php'></i> PHP</span>
-                    <span class="skills-name"><i class='bx bxs-file-doc'></i> Microsoft Office</span>
-                    <span class="skills-name"><i class='bx bxs-data'></i> SQL</span>
-                    <span class="skills-name"><i class='bx bxl-java'></i> NetBeans</span>
-                    <span class="skills-name"><i class='bx bxs-network-chart'></i> Basic Cisco Configuration & Troubleshooting</span>
-                    <span class="skills-name"><i class='bx bxs-cog'></i> Computer Troubleshooting & Hardware Maintenance</span>
-                    
-                    <h3 class="skils-subtitle">Software & Tools</h3>
-                    
-                    <span class="skills-name"><i class='bx bxs-file-doc'></i> Microsoft Office</span>
-                    <span class="skills-name"><i class='bx bxs-business'></i> SAP</span>
-                    <span class="skills-name"><i class='bx bxs-data'></i> Oracle</span>
-                    <span class="skills-name"><i class='bx bxl-github'></i> GitHub</span>
-                    <span class="skills-name"><i class='bx bx-code-alt'></i> Vercel.app</span>
-                    <span class="skills-name"><i class='bx bxl-visual-studio'></i> VS Code</span>
-                    <span class="skills-name"><i class='bx bxs-server'></i> XAMPP</span>
-                    <span class="skills-name"><i class='bx bxs-dashboard'></i> Grafana</span>
+  /* phones: label/value pairs stack instead of squeezing side by side */
+  @media (max-width:719px){
+    .facts li{flex-direction:column;gap:3px;padding:16px 0}
+    .facts li span:last-child{text-align:left}
+    .tool-group li{flex-direction:column;gap:2px;padding:15px 0}
+    .tool-group li span:last-child{text-align:left;padding-top:0}
+  }
 
-                    <h3 class="skils-subtitle">Design</h3>
+  /* short phone screens: same composition, slightly tighter rhythm,
+     so the whole hero still lands on the first screen */
+  @media (max-width:899px) and (max-height:700px){
+    .hero{padding:40px var(--pad) 48px}
+    .hero h1{font-size:clamp(50px,14vw,62px)}
+    .hero-rule{margin:24px auto 20px}
+    .hero .linkedin-link{margin-top:26px}
+    .hero-note{margin-top:20px}
+  }
 
-                    <span class="skills-name"><i class='bx bxl-figma'></i> FIGMA</span>
-                    <span class="skills-name"><i class='bx bxl-adobe'></i> ADOBE</span>
-                    <span class="skills-name"><i class='bx bxs-palette'></i> CANVA</span>
-                    <span class="skills-name"><i class='bx bxl-adobe'></i> PHOTOSHOP Basic</span>
-                </div>
+  /* ---------- tablet ---------- */
+  @media (min-width:720px){
+    :root{--pad:40px}
+    section{padding:88px var(--pad)}
+    .topbar{padding:0 var(--pad)}
+    .hero{padding:80px var(--pad) 88px}
+    .hero h1{font-size:clamp(72px,10vw,88px)}
+    .hero h1 .line{display:inline}
+    .hero h1 .line + .line{margin-left:.22em}
+    .role{font-size:18px;max-width:none}
+    .linkedin-link{display:inline-flex;min-width:280px}
+    .tool-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 56px}
+    .cred{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px 64px;align-items:baseline;padding:34px 0}
+    .cred h3{margin:0}
+    footer{flex-direction:row;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px}
+  }
 
-                <div class="skills-img">
-                    
-                </div>
-            </div>
-        </section>
+  /* ---------- desktop ---------- */
+  @media (min-width:900px){
+    .topbar{min-height:60px}
+    .mark{font-size:21px}
+    nav{gap:clamp(20px,3vw,36px)}
+    nav a{font-size:13.5px}
+    .hero{min-height:calc(100svh - 60px);padding:96px var(--pad)}
+    .hero h1{font-size:clamp(104px,10vw,156px)}
+    .hero-rule{width:120px;margin:44px auto 32px}
+    .role{font-size:20px}
+    .hero .linkedin-link{margin-top:40px}
+    .hero-note{margin-top:28px;font-size:16.5px;max-width:46ch}
+    .section-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px 64px;align-items:start}
+    .section-head p{margin-top:10px}
+    h2{font-size:clamp(44px,5vw,60px)}
+    .about-cols{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px 80px}
+    .about .statement{font-size:clamp(34px,3.6vw,44px);max-width:19ch;margin:0}
+    .rows{margin-top:72px}
+    details.row summary{
+      grid-template-columns:44px minmax(0,5fr) minmax(0,6fr) 44px;
+      gap:16px 40px;align-items:baseline;padding:30px 0;
+    }
+    .row-title{font-size:clamp(30px,3.4vw,40px)}
+    .row-lede{grid-column:3}
+    .row-toggle{grid-column:4;grid-row:1}
+    .row-body{padding:0 0 36px 84px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px 40px}
+    .row-detail{grid-column:2}
+    .tool-groups{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:72px}
+    .cred-list{margin-top:64px}
+    .cred h3{font-size:clamp(30px,3.4vw,38px)}
+    .contact .big{font-size:clamp(60px,6.4vw,84px)}
+    .contact p{margin:28px 0 36px}
+  }
+  @media (min-width:1100px){
+    :root{--pad:64px}
+    section{padding:128px var(--pad)}
+    .contact{padding-bottom:96px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important;animation:none !important}
+  }
+</style>
+</head>
+<body>
 
-        <section class="portfolio section" id="portfolio">
-            <h2 class="section-title">My Portfolio</h2>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
+<header class="topbar">
+  <a class="mark" href="#" aria-label="Ahmad Rizky — back to top">AR</a>
+  <nav aria-label="Page navigation" id="nav">
+    <a href="#about">About</a>
+    <a href="#expertise">Expertise</a>
+    <a href="#tooling">Tooling</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-<div class="portfolio-container bd-grid">
-    <a href="https://absensipt-inscienpro-indonesia.wuaze.com/login" 
-       target="_blank" 
-       aria-label="View Absensi PT Indo Tekhnoplus Project" 
-       class="portfolio-item">
-        <div class="portfolio-image">
-            <img src="img/project1.png" 
-                 alt="Absensi PT Indo Tekhnoplus Geotag Application" 
-                 loading="lazy"
-                 onerror="this.src='https://ui-avatars.com/api/?name=Absensi+PT+Indo+Tekhnoplus&background=1e40af&color=fff&size=250'">
-        </div>
-        <div class="portfolio-content">
-            <h3>Absensi PT.INSCIENPRO</h3>
-            <h4>Web-based Attendance System with Geotagging</h4>
-            <p class="portfolio-description">
-                <strong>Technologies:</strong> PHP, JavaScript, MySQL, Google Maps API<br>
-                <strong>Role:</strong> Full-stack Developer<br><br>
-                Developed a comprehensive attendance management system featuring geolocation tracking, 
-                real-time monitoring, and automated reporting capabilities. Implemented secure authentication, 
-                location verification, and responsive design for cross-device compatibility.
-            </p>
-        </div>
+<div class="hero">
+  <div class="hero-inner">
+    <h1><span class="line">Ahmad</span><span class="line">Rizky</span></h1>
+    <div class="hero-rule" aria-hidden="true"></div>
+    <p class="role">Full Stack Web Developer <span>— AI Integration Specialist at Humble Baker</span></p>
+    <a class="linkedin-link" href="https://www.linkedin.com/in/ahmad-rizky-57236b158" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+      Connect on LinkedIn
     </a>
-
-    <a href="https://absentkpelangi.wuaze.com/login" 
-       target="_blank" 
-       aria-label="View Absensi TK Pelangi Project" 
-       class="portfolio-item">
-        <div class="portfolio-image">
-            <img src="img/project2.png" 
-                 alt="Absensi TK Pelangi Face Recognition Application" 
-                 loading="lazy"
-                 onerror="this.src='https://ui-avatars.com/api/?name=Absensi+TK+Pelangi&background=1e40af&color=fff&size=250'">
-        </div>
-        <div class="portfolio-content">
-            <h3>Absensi TK Pelangi</h3>
-            <h4>Face Recognition Attendance System</h4>
-            <p class="portfolio-description">
-                <strong>Technologies:</strong> PHP, JavaScript, MySQL, Face-API.js<br>
-                <strong>Role:</strong> Lead Developer<br><br>
-                Engineered an innovative attendance solution utilizing facial recognition technology 
-                for accurate and contactless check-ins. Implemented automatic face detection, 
-                attendance logging, and detailed reporting for school management. Optimized for 
-                performance and ease of use by non-technical staff.
-            </p>
-        </div>
-    </a>
-
-    <a href="http://kpi-toko-adyalamacc.wuaze.com/login.php" 
-       target="_blank" 
-       aria-label="View KPI Toko Adyalamacc Project" 
-       class="portfolio-item">
-        <div class="portfolio-image">
-            <img src="img/project3.png" 
-                 alt="KPI Toko Adyalamacc Application" 
-                 loading="lazy"
-                 onerror="this.src='https://ui-avatars.com/api/?name=KPI+Toko+Adyalamacc&background=1e40af&color=fff&size=250'">
-        </div>
-        <div class="portfolio-content">
-            <h3>KPI Toko Ady Alam Accessories</h3>
-            <h4>KPI Management System</h4>
-            <p class="portfolio-description">
-                <strong>Technologies:</strong> PHP, JavaScript, MySQL, Bootstrap<br>
-                <strong>Role:</strong> Sole Developer (Undergraduate Thesis Project)<br><br>
-                Designed and implemented a comprehensive web-based system for managing key performance indicators (KPI) in retail stores. Features 
-                KPI monitoring, reporting, and user management to help store owners optimize business operations.
-
-            </p>
-
-            <a href="https://mypublikasi.com/index.php/JUPIK/article/view/139/92" 
-        target="_blank" 
-        aria-label="View Scientific Journal Publication" 
-        class="portfolio-item">
-        <div class="portfolio-content">
-            <h3>Scientific Journal Publication</h3>
-            <h4>Analysis of KPI Management System Implementation at Ady Alam Accessories Store</h4>
-            <p class="portfolio-description">
-                <strong>Publication:</strong> JUPIK (Journal of Scientific Publication)<br>
-                <strong>Link:</strong> <a href="https://mypublikasi.com/index.php/JUPIK/article/view/139/92" target="_blank">View Journal</a><br><br>
-                This paper analyzes the implementation of a web-based KPI management system at Ady Alam Accessories Store. The study discusses system design, features, and its impact on performance monitoring. The results show that the system improves the effectiveness of KPI tracking, facilitates reporting, and supports better decision-making for store management.
-            </p>
-        </div>
-    </a>
+    <p class="hero-note">I build custom ERP systems, n8n automations, and AI OCR pipelines that remove operational and financial bottlenecks.</p>
+  </div>
 </div>
 
-
-</div>
-</section>
-
-        <section class="contact section" id="contact">
-            <h2 class="section-title">Contact</h2>
-
-            <div class="contact-container bd-grid">
-                <div class="contact-info">
-                    <h3 class="contact-subtitle">EMAIL</h3>
-                    <span class="contact-text">
-                        <a href="mailto:rizky12raditya@gmail.com" class="contact-link">
-                            rizky12raditya@gmail.com
-                        </a>
-                    </span>
-
-                    <h3 class="contact-subtitle">PHONE</h3>
-                    <span class="contact-text">
-                        <a href="https://wa.me/628811634273?text=Halo%20saya%20ingin%20bertanya" target="_blank">
-                            +62 881 1634 273
-                        </a>
-                    </span>
-
-                    <h3 class="contact-subtitle">ADDRESS</h3>
-                    <span class="contact-text" id="timezone"></span>
-                </div>
-            </div>
-        <script>
-          
-            function updateTimezone() {
-                const tzElem = document.getElementById('timezone');
-                const now = new Date();
-                const options = { 
-                    timeZone: 'Asia/Jakarta',
-                    timeZoneName: 'short',
-                    weekday: 'long',
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                };
-                tzElem.textContent = `Bogor, Indonesia (${now.toLocaleString('en-US', options)})`;
-            }
-
-           
-            updateTimezone();
-            setInterval(updateTimezone, 60000);
-
-           
-            document.getElementById('contactForm').addEventListener('submit', function(e) {
-                e.preventDefault();
-
-                const name = this.querySelector('[name="name"]').value.trim();
-                const email = this.querySelector('[name="email"]').value.trim();
-                const message = this.querySelector('[name="message"]').value.trim();
-
-                if (!name || !email || !message) {
-                    alert('Please fill in all fields');
-                    return;
-                }
-
-          
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) {
-                    alert('Please enter a valid email address');
-                    return;
-                }
-
-                const mailtoLink = `mailto:rizky12raditya@gmail.com?subject=Contact Form: ${encodeURIComponent(name)}&body=Name: ${encodeURIComponent(name)}%0D%0AEmail: ${encodeURIComponent(email)}%0D%0A%0D%0AMessage:%0D%0A${encodeURIComponent(message)}`;
-                
-                window.location.href = mailtoLink;
-                this.reset();
-            });
-        </script>
-
-        <style>
-            .contact-link {
-                color: inherit;
-                text-decoration: none;
-                transition: color 0.3s;
-            }
-            .contact-link:hover {
-                color: #1e40af;
-            }
-            .contact-input {
-                color: #000;
-                background: #fff;
-                padding: 1rem;
-                border: 1px solid #ddd;
-                border-radius: 0.5rem;
-                width: 100%;
-                margin-bottom: 1rem;
-            }
-            .contact-button {
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                gap: 0.5rem;
-                background: #1e40af;
-                color: #fff;
-                padding: 1rem 2rem;
-                border: none;
-                border-radius: 0.5rem;
-                cursor: pointer;
-                transition: background-color 0.3s;
-            }
-            .contact-button:hover {
-                background: #1e3a8a;
-            }
-        </style>
-    </main>
-
-    <footer class="footer section">
-        <div class="footer-container bd-grid">
-            <div class="footer-data">
-                <h2 class="footer-title">A.Rzky</h2>
-                <p class="footer-text">Every one can be anything </p>
-            </div>
-
-            <div class="footer-data">
-                <h2 class="footer-title">A.Rzky</h2>
-                <ul>
-                    <li><a href="#home" class="footer-link">Home</a></li>
-                    <li><a href="#about" class="footer-link">About</a></li>
-                    <li><a href="#skills" class="footer-link">Skills</a></li>
-                    <li><a href="#portfolio" class="footer-link">Portfolio</a></li>
-                    <li><a href="#contact" class="footer-link">Contact</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-data">
-                <h2 class="footer-title">FOLLOW</h2>
-
-                <a href="https://www.instagram.com/ahrzky.xyz?igsh=YmZtNmd2N2dpZTI=" target="_blank" rel="noopener" class="footer-social"><i class='bx bxl-instagram'></i></a>
-                <a href="#" class="footer-social"><i class='bx bxl-facebook'></i></a>
-                <a href="#" class="footer-social"><i class='bx bxl-twitter'></i></a>
-            </div>
+<main>
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-cols">
+        <h2 class="statement" id="about-title">Well-built systems behind the scenes, so operations run smoothly up front.</h2>
+        <div class="about-body">
+          <p>I'm a <strong>Full Stack Developer &amp; AI Integration Specialist</strong> with a bachelor's degree in Computer Science and a formal credential in Artificial Intelligence from <strong>Harvard CS50 AI</strong>.</p>
+          <p>My work revolves around one thing: removing operational and financial bottlenecks through software. That means designing <strong>custom ERP systems</strong>, building <strong>low-code workflows in n8n</strong>, and developing <strong>high-precision AI OCR document pipelines</strong> — backed by secure backend architecture and real-time database synchronization.</p>
+          <ul class="facts">
+            <li><span>Current role</span><span>Full Stack Web Developer, Humble Baker</span></li>
+            <li><span>Focus</span><span>AI integration &amp; operational automation</span></li>
+            <li><span>Backend</span><span>Laravel, Java, Python</span></li>
+            <li><span>Education</span><span>Bachelor's in Computer Science</span></li>
+          </ul>
         </div>
-    </footer>
+      </div>
+    </div>
+  </section>
 
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="main.js"></script>
-</body>
-</html>
-  <script  src="./script.js"></script>
+  <section class="expertise" id="expertise" aria-labelledby="expertise-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="expertise-title">Core expertise</h2>
+        <p>Five areas at the heart of my work. Tap any row to see how each one works in practice.</p>
+      </div>
+
+      <div class="rows" id="rows">
+        <details class="row" open>
+          <summary>
+            <span class="row-index" aria-hidden="true">01</span>
+            <span class="row-title">Custom ERP systems</span>
+            <span class="row-lede">Operational software designed around the business process — not the other way around.</span>
+            <span class="row-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="row-body">
+            <div class="row-detail">
+              <p>I design ERP systems around real operational needs: data flowing cleanly between teams, consistent records, and reports you can trust when making financial decisions.</p>
+              <p class="stack"><b>In practice:</b> business process modeling, data schema design, reconciling operational figures.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-index" aria-hidden="true">02</span>
+            <span class="row-title">n8n workflow automation</span>
+            <span class="row-lede">Repetitive manual work turned into low-code workflows that run themselves.</span>
+            <span class="row-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="row-body">
+            <div class="row-detail">
+              <p>I build n8n workflows that connect the services and data that used to move by hand — faster, and with a clear audit trail.</p>
+              <p class="stack"><b>In practice:</b> service integrations, scheduled processing, automated notifications and reporting.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-index" aria-hidden="true">03</span>
+            <span class="row-title">AI OCR document pipelines</span>
+            <span class="row-lede">Paper documents and PDFs read precisely by machine, then fed into the system as data.</span>
+            <span class="row-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="row-body">
+            <div class="row-detail">
+              <p>I build high-precision, AI-based OCR pipelines that extract the contents of operational and financial documents, so slow, error-prone manual entry can be left behind.</p>
+              <p class="stack"><b>In practice:</b> document extraction and validation, integrating OCR output into ERP systems and workflows.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-index" aria-hidden="true">04</span>
+            <span class="row-title">Laravel, Java &amp; Python backends</span>
+            <span class="row-lede">Secure backend architecture as the foundation for everything above.</span>
+            <span class="row-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="row-body">
+            <div class="row-detail">
+              <p>A track record of building secure backend architectures with Laravel, Java, and Python — choosing the stack to fit the system, not out of habit.</p>
+              <p class="stack"><b>In practice:</b> APIs and backend services, application security, long-term maintenance.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="row">
+          <summary>
+            <span class="row-index" aria-hidden="true">05</span>
+            <span class="row-title">Real-time database synchronization</span>
+            <span class="row-lede">The same data, everywhere, at the same time.</span>
+            <span class="row-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="row-body">
+            <div class="row-detail">
+              <p>I manage real-time database synchronization so every part of the operation works from the latest data — no waiting for manual recaps at the end of the day.</p>
+              <p class="stack"><b>In practice:</b> cross-system data consistency, live updates, synchronization reliability.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="tooling" id="tooling" aria-labelledby="tooling-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tooling-title">Tooling beyond the core stack</h2>
+        <p>Beyond ERP and backend work, I also work with the creative and automation tools below — for interfaces, motion, 3D, and programmatic video production.</p>
+      </div>
+
+      <div class="tool-groups">
+        <div class="tool-group">
+          <h3>Interface &amp; motion</h3>
+          <p>Designing and animating web experiences that feel intentional, not templated.</p>
+          <ul>
+            <li><span>Frontend design</span><span>UI design</span></li>
+            <li><span>UI/UX Pro Max</span><span>UI research &amp; patterns</span></li>
+            <li><span>GSAP</span><span>ScrollTrigger, timelines, React</span></li>
+            <li><span>Webapp testing</span><span>web application testing</span></li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <h3>3D &amp; visuals</h3>
+          <p>Real-time 3D scenes and hard-surface assets, from lighting to post-processing.</p>
+          <ul>
+            <li><span>Three.js</span><span>lighting, toon shading, post</span></li>
+            <li><span>Blender</span><span>animation, rendering, geometry nodes</span></li>
+            <li><span>Sculta 3D</span><span>headless modeling, GLB export</span></li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <h3>Programmatic video</h3>
+          <p>Producing and processing video through code and pipelines, not one manual edit at a time.</p>
+          <ul>
+            <li><span>Remotion</span><span>video, captions, maps</span></li>
+            <li><span>HyperFrames</span><span>video composition</span></li>
+            <li><span>ffmpeg</span><span>media processing</span></li>
+            <li><span>OpenMontage / video-use</span><span>video pipelines</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="credentials" id="credentials" aria-labelledby="credentials-title">
+    <div class="wrap">
+      <h2 id="credentials-title">Education &amp; credentials</h2>
+      <div class="cred-list">
+        <div class="cred">
+          <h3>Bachelor's in Computer Science</h3>
+          <p>A formal foundation in computer science — the basis for the systems, data structures, and software architecture I build today.</p>
+        </div>
+        <div class="cred">
+          <h3>Harvard CS50 AI</h3>
+          <p>A formal credential in Artificial Intelligence from Harvard CS50 AI, underpinning my AI integration and OCR pipeline work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 class="big" id="contact-title">Let's<br>connect</h2>
+      <p>To talk about operational systems, automation, or AI integration for your team, the fastest route is my LinkedIn.</p>
+      <a class="linkedin-link" href="https://www.linkedin.com/in/ahmad-rizky-57236b158" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+        linkedin.com/in/ahmad-rizky-57236b158
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Ahmad Rizky — Full Stack Web Developer, Humble Baker</span>
+  <a href="https://www.linkedin.com/in/ahmad-rizky-57236b158" target="_blank" rel="noopener">LinkedIn</a>
+  <span class="footer-rust">This page's interactions run on Rust → WebAssembly. <a href="data:application/octet-stream;base64,Ly8hIEludGVyYWN0aW9uIGNvcmUgZm9yIEFobWFkIFJpemt5J3MgcG9ydGZvbGlvIHBhZ2UuCi8vIQovLyEgQ29tcGlsZWQgZnJvbSBSdXN0IHRvIFdlYkFzc2VtYmx5IChgcG9ydGZvbGlvLndhc21gKSBhbmQgZHJpdmVuIGJ5IGEKLy8hIHRoaW4gY2xhc3NpYy1zY3JpcHQgZ2x1ZSBsYXllciBpbiBgaW5kZXguaHRtbGAuIEFsbCBpbnRlcmFjdGlvbgovLyEgZGVjaXNpb25zIGxpdmUgaGVyZTogd2hpY2ggZXhwZXJ0aXNlIHJvdyBpcyBvcGVuLCBob3cgdGhlIGFjY29yZGlvbgovLyEgZWFzZXMsIGhvdyBmYXIgdGhlIHJlYWRlciBoYXMgc2Nyb2xsZWQsIGFuZCB3aGljaCBuYXYgaXRlbSBpcyBhY3RpdmUuCi8vIQovLyEgQnVpbGQ6Ci8vISAgIHJ1c3RjIC0tZWRpdGlvbiAyMDIxIC0tdGFyZ2V0IHdhc20zMi11bmtub3duLXVua25vd24gXAovLyEgICAgICAgICAtLWNyYXRlLXR5cGUgY2R5bGliIC1PIC1DIHBhbmljPWFib3J0IC1DIGx0bz1mYXQgXAovLyEgICAgICAgICAtQyBjb2RlZ2VuLXVuaXRzPTEgLUMgc3RyaXA9c3ltYm9scyBcCi8vISAgICAgICAgIC1vIHBvcnRmb2xpby53YXNtIHBvcnRmb2xpby5ycwoKLy8vIEluZGV4IG9mIHRoZSBjdXJyZW50bHkgb3BlbiBleHBlcnRpc2Ugcm93OyBgLTFgIG1lYW5zIGFsbCBjbG9zZWQuCi8vLyBUaGUgZmlyc3Qgcm93IHN0YXJ0cyBvcGVuLCBtYXRjaGluZyB0aGUgbWFya3VwLgpzdGF0aWMgbXV0IE9QRU5fUk9XOiBpMzIgPSAwOwoKLy8vIFRvZ2dsZSByb3cgYGluZGV4YCBhbmQgcmV0dXJuIHRoZSByb3cgdGhhdCBzaG91bGQgbm93IGJlIG9wZW4KLy8vIChgLTFgIHdoZW4gdGhlIHRhcCBjbG9zZWQgdGhlIG9wZW4gcm93KS4gT25seSBvbmUgcm93IGlzIGV2ZXIgb3Blbi4KI1tub19tYW5nbGVdCnB1YiBleHRlcm4gIkMiIGZuIGFjY190b2dnbGUoaW5kZXg6IGkzMikgLT4gaTMyIHsKICAgIHVuc2FmZSB7CiAgICAgICAgT1BFTl9ST1cgPSBpZiBPUEVOX1JPVyA9PSBpbmRleCB7IC0xIH0gZWxzZSB7IGluZGV4IH07CiAgICAgICAgT1BFTl9ST1cKICAgIH0KfQoKLy8vIFRoZSByb3cgdGhhdCBpcyBjdXJyZW50bHkgb3BlbiAoYC0xYCB3aGVuIGFsbCBhcmUgY2xvc2VkKS4KI1tub19tYW5nbGVdCnB1YiBleHRlcm4gIkMiIGZuIGFjY19vcGVuKCkgLT4gaTMyIHsKICAgIHVuc2FmZSB7IE9QRU5fUk9XIH0KfQoKLy8vIEVhc2UtaW4tb3V0IGN1YmljIGZvciB0aGUgYWNjb3JkaW9uIGhlaWdodCBhbmltYXRpb24uCi8vLyBJbnB1dCBpcyBjbGFtcGVkIHRvIGAwLjAuLj0xLjBgLgojW25vX21hbmdsZV0KcHViIGV4dGVybiAiQyIgZm4gZWFzZSh0OiBmNjQpIC0+IGY2NCB7CiAgICBsZXQgdCA9IHQuY2xhbXAoMC4wLCAxLjApOwogICAgaWYgdCA8IDAuNSB7CiAgICAgICAgNC4wICogdCAqIHQgKiB0CiAgICB9IGVsc2UgewogICAgICAgIDEuMCAtICgtMi4wICogdCArIDIuMCkucG93aSgzKSAvIDIuMAogICAgfQp9CgovLy8gUmVhZGluZyBwcm9ncmVzcyBhcyBgMC4wLi49MS4wYCBmb3IgdGhlIGhhaXJsaW5lIGF0IHRoZSB0b3AuCiNbbm9fbWFuZ2xlXQpwdWIgZXh0ZXJuICJDIiBmbiBzY3JvbGxfcHJvZ3Jlc3Moc2Nyb2xsX3k6IGY2NCwgZG9jX2hlaWdodDogZjY0LCB3aW5faGVpZ2h0OiBmNjQpIC0+IGY2NCB7CiAgICBsZXQgbWF4ID0gZG9jX2hlaWdodCAtIHdpbl9oZWlnaHQ7CiAgICBpZiBtYXggPD0gMC4wIHsKICAgICAgICAwLjAKICAgIH0gZWxzZSB7CiAgICAgICAgKHNjcm9sbF95IC8gbWF4KS5jbGFtcCgwLjAsIDEuMCkKICAgIH0KfQoKLy8vIFNjcm9sbHNweTogZ2l2ZW4gdGhlIHNjcm9sbCBwb3NpdGlvbiBhbmQgdGhlIHRvcCBvZmZzZXRzIG9mIHRoZSBmaXZlCi8vLyBzZWN0aW9ucyAoQWJvdXQsIEV4cGVydGlzZSwgVG9vbGluZywgQ3JlZGVudGlhbHMsIENvbnRhY3QpLCByZXR1cm4gdGhlCi8vLyBpbmRleCBvZiB0aGUgc2VjdGlvbiB0aGUgcmVhZGVyIGlzIGluLCBvciBgLTFgIHdoaWxlIHN0aWxsIGluIHRoZSBoZXJvLgovLy8gQSBzZWN0aW9uIGNvdW50cyBhcyByZWFjaGVkIHNsaWdodGx5IGJlZm9yZSBpdHMgdG9wIGhpdHMgdGhlIHZpZXdwb3J0LgojW25vX21hbmdsZV0KcHViIGV4dGVybiAiQyIgZm4gc3B5KHNjcm9sbF95OiBmNjQsIGE6IGY2NCwgYjogZjY0LCBjOiBmNjQsIGQ6IGY2NCwgZTogZjY0KSAtPiBpMzIgewogICAgbGV0IHRvcHMgPSBbYSwgYiwgYywgZCwgZV07CiAgICBsZXQgbXV0IGFjdGl2ZSA9IC0xOwogICAgZm9yIChpLCB0b3ApIGluIHRvcHMuaXRlcigpLmVudW1lcmF0ZSgpIHsKICAgICAgICBpZiBzY3JvbGxfeSArIDE0MC4wID49ICp0b3AgewogICAgICAgICAgICBhY3RpdmUgPSBpIGFzIGkzMjsKICAgICAgICB9CiAgICB9CiAgICBhY3RpdmUKfQo=">View the source</a></span>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#rows details.row"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("#nav a"));
+  var sections = ["about", "expertise", "tooling", "credentials", "contact"].map(function (id) {
+    return document.getElementById(id);
+  });
+  var progress = document.getElementById("progress");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* The interaction decisions (accordion state, easing, scroll progress,
+     and scrollspy) live in Rust, compiled to WebAssembly in
+     assets/portfolio.wasm. If it cannot load, the page still works:
+     <details> rows toggle natively and the nav stays plain links. */
+  fetch("data:application/octet-stream;base64,AGFzbQEAAAABIAVgAAF/YAF/AX9gAXwBfGADfHx8AXxgBnx8fHx8fAF/AwYFAAECAwQEBQFwAQEBBQMBABEHQQYGbWVtb3J5AgAIYWNjX29wZW4AAAphY2NfdG9nZ2xlAAEEZWFzZQACD3Njcm9sbF9wcm9ncmVzcwADA3NweQAECskCBQsAQQAoAoCAwIAACyAAQQBBfyAAQQAoAoCAwIAAIABGGyIANgKAgMCAACAAC4EBAAJARAAAAAAAAPA/RAAAAAAAAAAAIAAgAEQAAAAAAAAAAGMbIgAgAEQAAAAAAADwP2QbIgBEAAAAAAAA4D9jDQBEAAAAAAAAAEAgACAAoKEiACAAIACiokQAAAAAAADgv6JEAAAAAAAA8D+gDwsgACAAIABEAAAAAAAAEECioqILXgEBfEQAAAAAAAAAACEDAkAgASACoSICRAAAAAAAAAAAZQ0ARAAAAAAAAPA/RAAAAAAAAAAAIAAgAqMiAyADRAAAAAAAAAAAYxsiAyADRAAAAAAAAPA/ZBshAwsgAws4AEEEQQNBAkEBQQBBfyAARAAAAAAAgGFAoCIAIAFmGyAAIAJmGyAAIANmGyAAIARmGyAAIAVmGws=")
+    .then(function (res) {
+      if (!res.ok) throw new Error("wasm " + res.status);
+      return res.arrayBuffer();
+    })
+    .then(function (bytes) { return WebAssembly.instantiate(bytes, {}); })
+    .then(function (result) { init(result.instance.exports); })
+    .catch(function () { /* graceful fallback: native behaviour */ });
+
+  function init(rust) {
+    rows.forEach(function (row, index) {
+      row.querySelector("summary").addEventListener("click", function (event) {
+        event.preventDefault();
+        var next = rust.acc_toggle(index);
+        rows.forEach(function (other, i) {
+          if (i === next && !other.open) animate(other, true, rust);
+          else if (i !== next && other.open) animate(other, false, rust);
+        });
+      });
+    });
+
+    var ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        ticking = false;
+        var y = window.scrollY || 0;
+        var doc = document.documentElement.scrollHeight;
+        progress.style.transform =
+          "scaleX(" + rust.scroll_progress(y, doc, window.innerHeight) + ")";
+        var tops = sections.map(function (s) {
+          return s.getBoundingClientRect().top + y;
+        });
+        var active = rust.spy(y, tops[0], tops[1], tops[2], tops[3], tops[4]);
+        navLinks.forEach(function (link, i) {
+          var on = i === active;
+          link.classList.toggle("active", on);
+          if (on) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
+        });
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+
+  function animate(row, opening, rust) {
+    var body = row.querySelector(".row-body");
+    if (reducedMotion.matches) {
+      row.open = opening;
+      return;
+    }
+    if (opening) row.open = true;
+    var from = opening ? 0 : body.offsetHeight;
+    var to = opening ? body.scrollHeight : 0;
+    body.classList.add("animating");
+    body.style.height = from + "px";
+    var start = null;
+    var duration = 380;
+    function frame(now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / duration, 1);
+      body.style.height = (from + (to - from) * rust.ease(t)) + "px";
+      if (t < 1) {
+        window.requestAnimationFrame(frame);
+      } else {
+        body.classList.remove("animating");
+        body.style.height = "";
+        if (!opening) row.open = false;
+      }
+    }
+    window.requestAnimationFrame(frame);
+  }
+})();
+</script>
 </body>
 </html>
