@@ -4,7 +4,8 @@
 //! thin classic-script glue layer in `index.html`. All interaction
 //! decisions live here: which expertise row is open, how the accordion
 //! eases, how far the reader has scrolled, which nav item is active, and
-//! every motion curve on the page — the hero letter reveal, the staggered
+//! every motion curve on the page — the hero name arriving letter by
+//! letter, AHMAD from the left and RIZKY from the right, the staggered
 //! scroll reveals, the marquee drift, and the hero parallax. The glue
 //! layer only applies the numbers this core returns to transform/opacity.
 //!
@@ -85,17 +86,61 @@ pub extern "C" fn ease_out_expo(t: f64) -> f64 {
     }
 }
 
-/// A lightly damped spring for the hero letters: it overshoots by a
-/// breath (about 2%) and settles exactly on 1.0, so type lands with
-/// weight instead of gliding to a stop.
-#[no_mangle]
-pub extern "C" fn spring_soft(t: f64) -> f64 {
+/// Glide curve for the hero name: a blend of smootherstep (gentle
+/// departure, very soft landing) and ease-out cubic (enough early
+/// speed to read as travel, not drift). No overshoot — each letter
+/// stops dead on its final position, editorial rather than bouncy.
+fn glide(t: f64) -> f64 {
     let t = t.clamp(0.0, 1.0);
-    if t >= 1.0 {
+    let smoother = t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
+    let cubic = 1.0 - (1.0 - t).powi(3);
+    0.65 * smoother + 0.35 * cubic
+}
+
+/// Horizontal offset in pixels for one letter of the hero name while
+/// it slides in. Letters arrive one by one in reading order: AHMAD
+/// from the left (`direction = -1`, A first, then H, M, A, D), RIZKY
+/// from the right (`direction = 1`, R first, then I, Z, K, Y), both
+/// words running at the same time. Letter `index` starts
+/// `index * step_ms` after `delay_ms`, travels `distance_px` on the
+/// glide curve, and lands at exactly `0`. The travel distance is
+/// about one letter-width, so a letter never crosses its neighbour's
+/// resting spot — the cascade stays in order the whole way in.
+#[no_mangle]
+pub extern "C" fn hero_letter_offset(
+    elapsed_ms: f64,
+    delay_ms: f64,
+    duration_ms: f64,
+    direction: f64,
+    distance_px: f64,
+    index: i32,
+    step_ms: f64,
+) -> f64 {
+    if duration_ms <= 0.0 {
+        return 0.0;
+    }
+    let start = delay_ms + index.max(0) as f64 * step_ms.max(0.0);
+    let t = ((elapsed_ms - start) / duration_ms).clamp(0.0, 1.0);
+    direction.signum() * (1.0 - glide(t)) * distance_px.max(0.0)
+}
+
+/// Opacity `0.0..=1.0` for one letter of the hero name: it fades in
+/// on the house expo curve over `fade_ms`, starting in the same
+/// stagger slot as its slide, so each letter materialises while it
+/// travels and is fully solid well before it lands.
+#[no_mangle]
+pub extern "C" fn hero_letter_opacity(
+    elapsed_ms: f64,
+    delay_ms: f64,
+    fade_ms: f64,
+    index: i32,
+    step_ms: f64,
+) -> f64 {
+    if fade_ms <= 0.0 {
         return 1.0;
     }
-    // Damped oscillation around 1: e^(-7t) * cos(2.6t), mirrored.
-    1.0 - (-7.0 * t).exp() * (2.6 * t).cos()
+    let start = delay_ms + index.max(0) as f64 * step_ms.max(0.0);
+    ease_out_expo((elapsed_ms - start) / fade_ms)
 }
 
 /// Stagger delay in milliseconds for the `index`-th element of a group:
