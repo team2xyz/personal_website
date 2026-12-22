@@ -143,6 +143,43 @@
     padding-bottom:.09em;margin-bottom:-.09em;
   }
   .hero h1 .ch{display:inline-block}
+  .hero h1{position:relative;--cat-m-x:2.8em;--cat-m-y:.255em}
+  @media (min-width:720px){.hero h1{--cat-m-x:2em}}
+  /* a small white cat that travels the tops of the name the way
+     a cat would: it walks across the wide, flat-topped letters
+     (H, M, D, R, K), hops the gaps between letters, and balances
+     carefully on the narrow or pointed ones (A, I, Z, Y) — sits
+     on the M, reaches a paw down the Y fork, then walks and hops
+     all the way back —
+     one inline SVG, sized and positioned in em so it scales with
+     the name and never shifts the layout. The cat is drawn as a
+     whole silhouette per phase (stand, crouch, stretch, arch,
+     descent, land, sit) and the script morphs between those
+     drawings, so no joint ever looks hinged. The resting pose
+     (no JS, or reduced motion) is sitting on the M; the script
+     pauses while the hero is off screen. */
+  .hero-cat{
+    position:absolute;left:0;top:0;z-index:2;pointer-events:none;
+    width:.70em;height:.48em;transform-origin:50% 100%;
+    transform:translate(calc(var(--cat-m-x) - .35em),calc(var(--cat-m-y) - .48em));
+  }
+  .cat-fig{position:absolute;left:0;bottom:0;display:block;width:.70em;opacity:1}
+  .cat-fig svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 92%}
+  .motion .hero-cat{opacity:0}
+  .hero-cat.cat-live{opacity:1;will-change:transform}
+  .c-ear-l,.c-ear-r{transform-box:fill-box;transform-origin:50% 90%}
+  .c-eye,.c-eye2{transform-box:fill-box;transform-origin:center}
+  @media (prefers-reduced-motion:no-preference){
+    .cat-fig svg{animation:cat-breathe 4.2s ease-in-out infinite}
+    .hero-cat.cat-live .cat-fig svg{animation:none}
+    @keyframes cat-breathe{
+      0%,100%{transform:translateY(0) scaleY(1)}
+      50%{transform:translateY(-.008em) scaleY(1.012)}
+    }
+  }
+  /* paused while the hero is off screen or the tab is hidden
+     (the hero-paused class is driven from the script below) */
+  .hero.hero-paused .cat-fig svg{animation-play-state:paused}
   /* before the Rust core takes over, hold the hero still and hidden —
      the glue script then brings the letters in one at a time on the
      Rust glide curve */
@@ -586,7 +623,7 @@
 
 <div class="hero">
   <div class="hero-inner">
-    <h1 aria-label="Ahmad Rizky"><span class="line" aria-hidden="true"><span class="ch">A</span><span class="ch">H</span><span class="ch">M</span><span class="ch">A</span><span class="ch">D</span></span><span class="line" aria-hidden="true"><span class="ch">R</span><span class="ch">I</span><span class="ch">Z</span><span class="ch">K</span><span class="ch">Y</span></span></h1>
+    <h1 aria-label="Ahmad Rizky"><span class="line" aria-hidden="true"><span class="ch">A</span><span class="ch">H</span><span class="ch">M</span><span class="ch">A</span><span class="ch">D</span></span><span class="line" aria-hidden="true"><span class="ch">R</span><span class="ch">I</span><span class="ch">Z</span><span class="ch">K</span><span class="ch">Y</span></span><span class="hero-cat" aria-hidden="true"><span class="cat-fig"><svg viewBox="0 0 96 60" fill="none" aria-hidden="true"><path class="c-tail" d="M22.76 46.41C22.42 46.55 21.58 46.91 20.73 47.24C19.89 47.57 18.71 47.99 17.66 48.41C16.62 48.84 15.42 49.28 14.46 49.8C13.49 50.31 12.56 50.75 11.86 51.48C11.17 52.22 10.49 53.24 10.27 54.22C10.05 55.21 10.18 56.49 10.56 57.4C10.95 58.3 11.8 59.11 12.59 59.67C13.39 60.22 14.3 60.48 15.33 60.72C16.37 60.96 17.5 61.01 18.79 61.08C20.08 61.15 21.59 61.15 23.07 61.14C24.56 61.13 26.19 61.08 27.7 61.02C29.2 60.96 30.62 60.9 32.1 60.8C33.57 60.69 35.03 60.56 36.55 60.4C38.07 60.24 39.75 60.01 41.21 59.82C42.68 59.63 44.17 59.4 45.34 59.23C46.5 59.06 47.79 59.46 48.2 58.79C48.61 58.12 48.35 55.78 47.8 55.21C47.26 54.65 46.08 55.31 44.91 55.4C43.74 55.49 42.24 55.63 40.79 55.74C39.34 55.85 37.68 55.99 36.2 56.06C34.72 56.14 33.33 56.18 31.9 56.2C30.48 56.22 29.1 56.2 27.65 56.17C26.19 56.15 24.58 56.11 23.18 56.04C21.78 55.97 20.32 55.88 19.24 55.75C18.15 55.62 17.23 55.43 16.67 55.28C16.11 55.13 15.96 54.87 15.88 54.83C15.8 54.79 16.1 54.85 16.19 55.04C16.27 55.23 16.39 55.7 16.38 55.94C16.38 56.19 15.98 56.5 16.14 56.52C16.29 56.53 16.67 56.25 17.33 56.02C17.98 55.78 19.12 55.39 20.09 55.09C21.05 54.78 22.25 54.45 23.11 54.2C23.97 53.95 24.89 53.69 25.24 53.59Z" fill="#f2f2f0"/><path class="c-leg-bf" d="M21.46 49.21C21.81 49.4 23.01 50.04 23.6 50.39C24.19 50.73 24.62 50.99 25.03 51.27C25.43 51.54 25.75 51.78 26.04 52.01C26.33 52.25 26.55 52.44 26.76 52.68C26.96 52.92 27.16 53.09 27.26 53.46C27.36 53.82 26.48 54.44 27.37 54.88C28.27 55.32 31.6 56.26 32.63 56.12C33.66 55.98 33.35 54.84 33.57 54.04C33.78 53.24 33.91 52.24 33.89 51.32C33.87 50.39 33.71 49.42 33.44 48.49C33.18 47.56 32.77 46.63 32.29 45.73C31.81 44.84 31.18 43.94 30.56 43.11C29.93 42.29 28.88 41.18 28.54 40.79Z" fill="#a9a9a4"/><path class="c-leg-ff" d="M44.88 39.95C44.82 40.41 44.57 41.74 44.5 42.68C44.42 43.62 44.39 44.65 44.42 45.61C44.46 46.58 44.57 47.54 44.73 48.48C44.89 49.42 45.11 50.35 45.39 51.27C45.67 52.18 46.02 53.09 46.4 53.95C46.78 54.81 46.68 56.31 47.67 56.41C48.66 56.52 51.66 55.29 52.33 54.59C53.0 53.89 51.85 52.97 51.71 52.21C51.56 51.46 51.48 50.77 51.44 50.07C51.4 49.37 51.41 48.69 51.46 48.02C51.51 47.35 51.61 46.7 51.74 46.05C51.88 45.41 52.05 44.82 52.27 44.15C52.5 43.49 52.98 42.4 53.12 42.05Z" fill="#a9a9a4"/><g class="c-paw-bf" transform="translate(30 55.5)"><ellipse cx="0.6" cy="0" rx="4.6" ry="2.4" fill="#a9a9a4"/><path d="M1.8-1.6v2.6M4.2-1.4v2.4" stroke="#111110" stroke-width=".8" stroke-linecap="round" opacity=".4"/></g><g class="c-paw-ff" transform="translate(50 55.5)"><ellipse cx="0.6" cy="0" rx="4.6" ry="2.4" fill="#a9a9a4"/><path d="M1.8-1.6v2.6M4.2-1.4v2.4" stroke="#111110" stroke-width=".8" stroke-linecap="round" opacity=".4"/></g><path class="c-body" d="M26.0 44.0C27.33 41.33 27.67 33.83 30.0 30.0C32.33 26.17 36.33 22.75 40.0 21.0C43.67 19.25 48.5 18.83 52.0 19.5C55.5 20.17 59.17 22.25 61.0 25.0C62.83 27.75 63.33 32.33 63.0 36.0C62.67 39.67 61.5 44.17 59.0 47.0C56.5 49.83 52.0 51.83 48.0 53.0C44.0 54.17 38.67 54.17 35.0 54.0C31.33 53.83 28.33 52.83 26.0 52.0C23.67 51.17 21.67 50.0 21.0 49.0C20.33 48.0 21.17 46.83 22.0 46.0C22.83 45.17 24.67 46.67 26.0 44.0Z" fill="#f2f2f0"/><path class="c-leg-bn" d="M27.81 50.97C28.18 51.15 29.39 51.73 29.99 52.03C30.59 52.32 31.0 52.52 31.41 52.73C31.83 52.94 32.15 53.12 32.45 53.29C32.76 53.47 33.0 53.6 33.23 53.78C33.47 53.97 33.7 54.08 33.84 54.42C33.99 54.76 33.07 55.35 34.08 55.81C35.09 56.27 38.77 57.31 39.92 57.19C41.07 57.07 40.73 55.91 40.98 55.08C41.23 54.25 41.41 53.2 41.42 52.22C41.43 51.24 41.28 50.2 41.03 49.21C40.78 48.22 40.38 47.23 39.9 46.27C39.43 45.31 38.79 44.35 38.17 43.47C37.55 42.6 36.52 41.44 36.19 41.03Z" fill="#f2f2f0"/><path class="c-leg-fn" d="M51.4 40.83C51.34 41.29 51.11 42.63 51.04 43.59C50.97 44.55 50.94 45.6 50.99 46.59C51.04 47.57 51.15 48.55 51.33 49.51C51.5 50.47 51.74 51.41 52.03 52.34C52.33 53.26 52.69 54.19 53.08 55.06C53.48 55.92 53.31 57.45 54.39 57.52C55.48 57.59 58.84 56.21 59.61 55.48C60.38 54.74 59.16 53.86 59.02 53.11C58.89 52.36 58.83 51.68 58.8 51.0C58.77 50.31 58.8 49.64 58.86 48.99C58.92 48.34 59.03 47.71 59.18 47.08C59.32 46.46 59.5 45.89 59.73 45.24C59.97 44.59 60.46 43.52 60.6 43.17Z" fill="#f2f2f0"/><g class="c-paw-bn" transform="translate(37 56.5)"><ellipse cx="0.6" cy="0" rx="4.6" ry="2.4" fill="#f2f2f0"/><path d="M1.8-1.6v2.6M4.2-1.4v2.4" stroke="#111110" stroke-width=".8" stroke-linecap="round" opacity=".4"/></g><g class="c-paw-fn" transform="translate(57 56.5)"><ellipse cx="0.6" cy="0" rx="4.6" ry="2.4" fill="#f2f2f0"/><path d="M1.8-1.6v2.6M4.2-1.4v2.4" stroke="#111110" stroke-width=".8" stroke-linecap="round" opacity=".4"/></g><g class="c-head" transform="translate(54 15) rotate(-3)"><g class="c-ear-l"><path d="M-11-5Q-12.5-15-8-19Q-3-15.5-1-9Q-6-6-11-5Z" fill="#f2f2f0"/><path d="M-9.3-8Q-10-13.5-7.8-16Q-4.8-13.6-3.6-10Q-6.5-8.2-9.3-8Z" fill="#555552"/></g><g class="c-ear-r"><path d="M2.5-10.5Q6-18.5 9.5-18Q12-12 9-6.5Q5.5-7.5 2.5-10.5Z" fill="#f2f2f0"/><path d="M4.8-10.6Q6.8-15.6 8.7-15.4Q10-11.6 8.2-8.6Q6.2-9.2 4.8-10.6Z" fill="#555552"/></g><circle cx="0" cy="0" r="13.5" fill="#f2f2f0"/><ellipse cx="9" cy="6" rx="6.5" ry="5" fill="#f2f2f0"/><g class="c-whisk-r" stroke="#8a8a86" stroke-width=".85" stroke-linecap="round" opacity=".8"><path d="M11 4.5l9-1.8M11.4 7.4l8.8.8"/></g><g class="c-whisk-l" stroke="#8a8a86" stroke-width=".85" stroke-linecap="round" opacity="0"><path d="M-11 4.5l-9-1.8M-11.4 7.4l-8.8.8"/></g><g class="c-eye"><ellipse cx="6.5" cy="-1.5" rx="2.5" ry="3.5" fill="#111110"/><circle cx="7.4" cy="-2.9" r=".95" fill="#f2f2f0"/></g><g class="c-eye2" opacity="0"><ellipse cx="-6.5" cy="-1.5" rx="2.5" ry="3.5" fill="#111110"/><circle cx="-5.6" cy="-2.9" r=".95" fill="#f2f2f0"/></g><path class="c-nose" d="M12.2 3.6h3.6L14 6 12.2 3.6Z" fill="#111110"/><path class="c-mouth" d="M13.8 6.2q-.4 2-2.4 2.2" stroke="#111110" stroke-width="1" stroke-linecap="round"/><path class="c-nose-f" d="M-1.8 3.6h3.6L0 6-1.8 3.6Z" fill="#111110" opacity="0"/><path class="c-mouth-f" d="M0 6.2q-.1 1.9-2.1 2.1M0 6.2q.1 1.9 2.1 2.1" stroke="#111110" stroke-width="1" stroke-linecap="round" fill="none" opacity="0"/><ellipse class="c-tongue" cx="11.6" cy="9.6" rx="2" ry="2.9" fill="#9a9a96" opacity="0"/><path d="M-11 6.5Q0 14.5 10 5.5" stroke="#111110" stroke-width="2.3" stroke-linecap="round"/><circle cx="-0.6" cy="12.6" r="2.6" fill="#a8a8a4" stroke="#111110" stroke-width=".7"/></g></svg></span></span></h1>
     <div class="hero-rule" aria-hidden="true"></div>
     <p class="role">Full Stack Web Developer <span>— AI Integration Specialist at Humble Baker</span></p>
     <a class="linkedin-link" href="https://www.linkedin.com/in/ahmad-rizky-57236b158" target="_blank" rel="noopener">
@@ -974,6 +1011,1214 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var motionOn = document.documentElement.classList.contains("motion") && !reducedMotion.matches;
 
+  /* hero ambience (vignette breathing, the cat hopping the name)
+     pauses while the hero is off screen or the tab is hidden */
+  var heroOnScreen = true;
+  function syncHeroPause() {
+    hero.classList.toggle("hero-paused", document.hidden || !heroOnScreen);
+  }
+  document.addEventListener("visibilitychange", syncHeroPause);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      heroOnScreen = entries[0].isIntersecting;
+      syncHeroPause();
+    }).observe(hero);
+  }
+
+
+  /* ---------------- the cat walking the name ----------------
+     A small chubby cartoon cat, drawn as a whole silhouette for
+     each phase — stand, crouch, stretch, arch, descent, land,
+     sit — and morphed between those drawings. There is no rig:
+     the body outline, head, paw targets and tail curve of one
+     pose flow into the next, legs are single tapered shapes that
+     bend as a whole, and the tail is a ribbon that trails the
+     body with a travelling wave.
+
+     The journey mixes walking and hopping to suit each letter,
+     the way a real cat crosses a row of ledges: across the wide,
+     flat-topped letters (H, M, D, R, K) it walks, paws stepping
+     in a cat's lateral sequence with the stance paws planted
+     (no sliding — paw speed matches body speed), body swaying
+     and bobbing, head counter-bobbing, tail flowing. At the edge
+     of a letter it gathers into a short crouch — walking momentum
+     carried through — and hops the gap, landing front-paws-first
+     on the next letter's near edge, absorbing, and walking on.
+     On the narrow or pointed letters (the A's peak, the I stem,
+     the Z bar, the Y fork) there is nothing to walk on, so it
+     lands dead-centre and balances: paws tucked in, body swaying,
+     tail counterweighting, one paw tapping carefully for grip
+     before the next hop. On the M it walks to the middle, sits
+     and licks a paw, then walks on; on the Y it balances, reaches
+     down the fork and pats it; then it turns around in place —
+     a glance back, the head leading through a front-facing pose,
+     the body following with small steps, the tail sweeping round
+     last — and walks and hops all the way back. On stacked
+     (phone) layouts it walks and hops the top line, turns on the
+     D, leaps down to the R, turns, crosses the second line, and
+     on the way back leaps up from the R to the A.
+
+     Natural here means calm and weighted, not busy: the walk is
+     slow, hops are low and unhurried, the centre of mass follows
+     a plain parabola and the body pitches with its momentum,
+     squash is a few percent (a cat, not rubber), the butt wiggle
+     before a hop is barely there, and the pauses are long —
+     breathing, a glance at the next letter, an ear twitch, the
+     tail tip flicking. No two hops match: crouch length, hop
+     height, walk pace and pause length vary on a deterministic
+     hash. Anchors are measured from the letters themselves
+     (offsetLeft/Top, immune to reveal transforms) in em, so paws
+     land on the exact glyph at any size. The clock pauses
+     off-screen or in a hidden tab; reduced motion never starts
+     it — the cat simply sits on the M. */
+  (function initCat() {
+    var h1 = hero.querySelector("h1");
+    var cat = hero.querySelector(".hero-cat");
+    var fig = cat.querySelector(".cat-fig");
+    var svg = fig.querySelector("svg");
+    var el = {
+      tail: cat.querySelector(".c-tail"),
+      body: cat.querySelector(".c-body"),
+      head: cat.querySelector(".c-head"),
+      earL: cat.querySelector(".c-ear-l"),
+      earR: cat.querySelector(".c-ear-r"),
+      eye: cat.querySelector(".c-eye"),
+      eye2: cat.querySelector(".c-eye2"),
+      nose: cat.querySelector(".c-nose"),
+      mouth: cat.querySelector(".c-mouth"),
+      whiskR: cat.querySelector(".c-whisk-r"),
+      noseF: cat.querySelector(".c-nose-f"),
+      mouthF: cat.querySelector(".c-mouth-f"),
+      whiskL: cat.querySelector(".c-whisk-l"),
+      tongue: cat.querySelector(".c-tongue"),
+      bn: cat.querySelector(".c-leg-bn"), bf: cat.querySelector(".c-leg-bf"),
+      fn: cat.querySelector(".c-leg-fn"), ff: cat.querySelector(".c-leg-ff"),
+      pawBn: cat.querySelector(".c-paw-bn"), pawBf: cat.querySelector(".c-paw-bf"),
+      pawFn: cat.querySelector(".c-paw-fn"), pawFf: cat.querySelector(".c-paw-ff")
+    };
+
+    /* Whole-silhouette pose drawings on a 96x60 canvas, ground
+       at y=57: b = body outline (12 points, clockwise from the
+       rump), h = head [x, y, r, tilt], r/p = leg roots and paw
+       targets, t = tail centreline. Morphing lerps every number,
+       so a crouch genuinely becomes a stretch becomes an arch. */
+    var POSES = {
+      "stand": {"b":[[21,28.5],[29,20],[43,18.5],[56,20],[64,26.5],[65,36],[58,43.5],[45,46.5],[31,45.5],[21,42],[16.5,35.5],[17.5,30.5]],"h":[68,23,13.5,-4],"r":{"fn":[58,40],"ff":[51,39],"bn":[27,40],"bf":[20,39]},"p":{"fn":[59,56],"ff":[51,55],"bn":[29,56],"bf":[21,55]},"t":[[18,33],[11,27],[7,18],[10,9],[17,6]]},
+      "perch": {"b":[[21,28.5],[29,20],[43,18.5],[56,20],[64,26.5],[65,36],[58,43.5],[45,46.5],[31,45.5],[21,42],[16.5,35.5],[17.5,30.5]],"h":[67,22,13.5,-10],"r":{"fn":[58,40],"ff":[51,39],"bn":[27,40],"bf":[20,39]},"p":{"fn":[59,56],"ff":[51,55],"bn":[29,56],"bf":[21,55]},"t":[[18,33],[11,26],[7,16],[10,7],[18,4]]},
+      "crouch": {"b":[[17,22],[26,15],[41,17.5],[54,23],[62.5,30.5],[63,41],[56,49],[43,52.5],[29,51],[19,46],[14.5,36],[15,26]],"h":[65,30.5,13.5,8],"r":{"fn":[58,42],"ff":[51,41],"bn":[24,40],"bf":[18,39]},"p":{"fn":[62,56],"ff":[54,55],"bn":[22,56],"bf":[15,55]},"t":[[16,34],[9,26],[6,16],[9,7],[16,5]]},
+      "stretch": {"b":[[14,33],[24,25],[40,21],[56,20.5],[66,25],[68,34],[62,42],[48,45.5],[32,45],[20,42.5],[13,38.5],[12.5,35]],"h":[72,20.5,13.5,-8],"r":{"fn":[60,37],"ff":[53,36],"bn":[20,38],"bf":[15,37]},"p":{"fn":[64,47],"ff":[56,44.5],"bn":[11,52],"bf":[6,48]},"t":[[14,37],[6,34],[0,29],[-3,22],[-2,15]]},
+      "arch": {"b":[[20,26],[29,17],[44,14.5],[57,16.5],[65,22.5],[66,32],[59,39.5],[46,42],[32,41],[22,38.5],[16.5,32.5],[17.5,28]],"h":[69,20,13.5,-2],"r":{"fn":[58,36],"ff":[51,35],"bn":[28,37],"bf":[21,36]},"p":{"fn":[55,44],"ff":[48,42.5],"bn":[33,44.5],"bf":[26,43]},"t":[[18,31],[10,26],[5,18],[6,10],[12,6]]},
+      "descent": {"b":[[19,26],[28,18.5],[43,17],[56,19],[64.5,25],[66,35],[59,42],[46,45],[31,44],[21,40.5],[16,34],[17,28.5]],"h":[69,22.5,13.5,8],"r":{"fn":[59,38],"ff":[52,37],"bn":[27,39],"bf":[20,38]},"p":{"fn":[64,57],"ff":[56,54],"bn":[27,50],"bf":[20,47]},"t":[[18,32],[10,25],[6,15],[9,7],[16,5]]},
+      "land": {"b":[[18.5,33],[27.5,26.5],[42,25],[55,26.5],[63.5,32.5],[65,41.5],[58,49],[44,52.5],[29,51],[19,46.5],[14.5,40],[15.5,35]],"h":[66,31,13.5,12],"r":{"fn":[58,43],"ff":[51,42],"bn":[27,43],"bf":[20,42]},"p":{"fn":[63,56.5],"ff":[55,55.5],"bn":[28,56.5],"bf":[20,55.5]},"t":[[17,38],[9,31],[5,21],[8,12],[15,9]]},
+      "sit": {"b":[[26,44],[30,30],[40,21],[52,19.5],[61,25],[63,36],[59,47],[48,53],[35,54],[26,52],[21,49],[22,46]],"h":[54,15,13.5,-3],"r":{"fn":[56,42],"ff":[49,41],"bn":[32,46],"bf":[25,45]},"p":{"fn":[57,56.5],"ff":[50,55.5],"bn":[37,56.5],"bf":[30,55.5]},"t":[[24,50],[14,54],[16,58],[32,58.5],[48,57]]},
+      "lick": {"b":[[26,44],[30,30],[40,21],[52,19.5],[61,25],[63,36],[59,47],[48,53],[35,54],[26,52],[21,49],[22,46]],"h":[56,19.5,13.5,18],"r":{"fn":[56,42],"ff":[49,41],"bn":[32,46],"bf":[25,45]},"p":{"fn":[68,35],"ff":[50,55.5],"bn":[37,56.5],"bf":[30,55.5]},"t":[[24,50],[14,54],[16,58],[32,58.5],[48,57]]},
+      "wake": {"b":[[18,27],[27,19],[42,20],[55,24],[63,30],[63.5,40],[56,47.5],[43,50.5],[29,49.5],[19.5,44.5],[15,36],[15.5,29]],"h":[64,27,13.5,-2],"r":{"fn":[58,41],"ff":[51,40],"bn":[24,40],"bf":[18,39]},"p":{"fn":[68,56],"ff":[60,55],"bn":[23,56],"bf":[16,55]},"t":[[16,34],[9,26],[6,16],[9,7],[16,5]]},
+      "reach": {"b":[[20,28],[28,19.5],[42,18],[55,20],[63.5,26],[65,36],[58,43],[45,46],[31,45],[21,41.5],[16.5,35],[17.5,30]],"h":[69,24.5,13.5,14],"r":{"fn":[58,39],"ff":[51,38],"bn":[27,39],"bf":[20,38]},"p":{"fn":[71,58],"ff":[54,55],"bn":[28,56],"bf":[20,55]},"t":[[18,33],[10,26],[6,16],[9,7],[16,5]]},
+      /* front-facing, mid-turn: drawn symmetric about x=48 so the
+         facing sign can swap underneath it invisibly — body
+         narrower and upright, head centred, paws in a row, tail
+         swept behind the body, only its tip peeking out */
+      "front": {"b":[[31.5,24.3],[38.5,18.2],[48,16],[57.5,18.2],[64.5,24.3],[67,32.5],[64.5,40.8],[57.5,46.8],[48,49],[38.5,46.8],[31.5,40.8],[29,32.5]],"h":[48,19,13.5,0],"r":{"fn":[58,40],"ff":[53,39],"bn":[38,40],"bf":[43,39]},"p":{"fn":[59,56],"ff":[54,55],"bn":[37,56],"bf":[42,55]},"t":[[48,40],[40,33],[40,21],[48,12],[58,9]]}
+    };
+    var LEGS = ["fn", "ff", "bn", "bf"];
+    var LEG_W = { fn: [9.5, 5.6], ff: [8.5, 5], bn: [13, 6], bf: [11, 5.4] };
+
+    var anchors = null;   /* one landing spot per letter, in em */
+    var stacked = false;
+    var segs = null, loopDur = 0, segKey = "";
+    var active = 0;          /* seconds the hero has been watchable */
+    var popStart = null;     /* when the entrance began */
+
+    function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+    function clamp01(v) { return clamp(v, 0, 1); }
+    function lerp(a, b, u) { return a + (b - a) * u; }
+    function smoother(u) {
+      u = clamp01(u);
+      return u * u * u * (u * (u * 6 - 15) + 10);
+    }
+    /* cubic travel profile with chosen end velocities (as a
+       multiple of average speed), so body speed itself never
+       clicks at a segment boundary while the mid-segment peak
+       stays calm: prof5(u,1,1) is linear travel */
+    function prof5(u, v0, v1) {
+      u = clamp01(u);
+      var a = 3 - 2 * v0 - v1, b = v0 + v1 - 2;
+      return v0 * u + a * u * u + b * u * u * u;
+    }
+    function prof5d(u, v0, v1) {
+      u = clamp01(u);
+      var a = 3 - 2 * v0 - v1, b = v0 + v1 - 2;
+      return v0 + 2 * a * u + 3 * b * u * u;
+    }
+    function gauss(u, c, w) {
+      var z = (u - c) / w;
+      return Math.exp(-z * z);
+    }
+    function damp(cur, target, rate, dt) {
+      return cur + (target - cur) * (1 - Math.exp(-rate * dt));
+    }
+    /* deterministic hash in [0,1): the same hop varies the same
+       way every loop, but no two hops in the loop match */
+    function rnd(n) {
+      var x = Math.sin(n * 127.1 + 311.7) * 43758.5453;
+      return x - Math.floor(x);
+    }
+
+    /* the pose being drawn this frame, reused to avoid churn */
+    function blankPose() {
+      var p = { b: [], h: [0, 0, 13.5, 0], r: {}, p: {}, t: [] };
+      for (var i = 0; i < 12; i++) p.b.push([0, 0]);
+      for (var j = 0; j < 5; j++) p.t.push([0, 0]);
+      LEGS.forEach(function (k) { p.r[k] = [0, 0]; p.p[k] = [0, 0]; });
+      return p;
+    }
+    var pose = blankPose();
+    function setPose(src) {
+      for (var i = 0; i < 12; i++) { pose.b[i][0] = src.b[i][0]; pose.b[i][1] = src.b[i][1]; }
+      for (var j = 0; j < 4; j++) pose.h[j] = src.h[j];
+      for (var m = 0; m < 5; m++) { pose.t[m][0] = src.t[m][0]; pose.t[m][1] = src.t[m][1]; }
+      LEGS.forEach(function (k) {
+        pose.r[k][0] = src.r[k][0]; pose.r[k][1] = src.r[k][1];
+        pose.p[k][0] = src.p[k][0]; pose.p[k][1] = src.p[k][1];
+      });
+    }
+    /* morph the current pose toward another drawing by w */
+    function morphTo(src, w) {
+      if (w <= 0) return;
+      for (var i = 0; i < 12; i++) {
+        pose.b[i][0] = lerp(pose.b[i][0], src.b[i][0], w);
+        pose.b[i][1] = lerp(pose.b[i][1], src.b[i][1], w);
+      }
+      for (var j = 0; j < 4; j++) pose.h[j] = lerp(pose.h[j], src.h[j], w);
+      for (var m = 0; m < 5; m++) {
+        pose.t[m][0] = lerp(pose.t[m][0], src.t[m][0], w);
+        pose.t[m][1] = lerp(pose.t[m][1], src.t[m][1], w);
+      }
+      LEGS.forEach(function (k) {
+        pose.r[k][0] = lerp(pose.r[k][0], src.r[k][0], w);
+        pose.r[k][1] = lerp(pose.r[k][1], src.r[k][1], w);
+        pose.p[k][0] = lerp(pose.p[k][0], src.p[k][0], w);
+        pose.p[k][1] = lerp(pose.p[k][1], src.p[k][1], w);
+      });
+    }
+    /* pose keyframes [[u, name], ...]: each drawing morphs in
+       over a window centred just before its key, overlapping its
+       neighbours, so velocity flows through intermediate poses
+       (the landing absorb, the flight arch) instead of easing
+       to a stop on every key and clicking back into motion */
+    function poseKeys(u, keys) {
+      setPose(POSES[keys[0][1]]);
+      if (keys.length === 2) {
+        var a0 = keys[0][0], b0 = keys[1][0];
+        morphTo(POSES[keys[1][1]], smoother((u - a0) / (b0 - a0)));
+        return;
+      }
+      for (var i = 1; i < keys.length; i++) {
+        var c = keys[i][0], prev = keys[i - 1][0];
+        var wdt = Math.max(0.2, (c - prev) * (i === keys.length - 1 ? 1.3 : 1.05));
+        var start = c - wdt * 0.62;
+        var end = Math.min(1, start + wdt);
+        morphTo(POSES[keys[i][1]], smoother((u - start) / (end - start)));
+      }
+    }
+
+    function measure() {
+      var chs = h1.querySelectorAll(".ch");
+      if (chs.length < 10) return;
+      var fs = parseFloat(window.getComputedStyle(h1).fontSize) || 16;
+      anchors = [];
+      for (var i = 0; i < 10; i++) {
+        var elc = chs[i];
+        /* letter-spacing trails inside each letter box, so the
+           glyph's visual centre sits half the tracking left of
+           the box centre — paws land on the glyph, not the box */
+        anchors.push({
+          x: (elc.offsetLeft + elc.offsetWidth / 2) / fs - 0.07,
+          y: elc.offsetTop / fs + 0.255
+        });
+      }
+      stacked = anchors[9].y - anchors[0].y > 0.5;
+      h1.style.setProperty("--cat-m-x", anchors[2].x.toFixed(3) + "em");
+      h1.style.setProperty("--cat-m-y", anchors[2].y.toFixed(3) + "em");
+      buildTimeline();
+    }
+
+    /* Timeline of [start, end, kind, fromIdx, toIdx, facing, seed,
+       opt]. opt.fx / opt.tx are x offsets in em from the letter
+       centres, so a segment can start or end at a letter's edge
+       (where the cat lands, walks to, and hops from) rather than
+       its centre. Built from the measured anchors so hop height
+       and flight time follow the real distance travelled, in
+       whichever layout (inline or stacked) is on screen — and
+       every duration is jittered, so the loop never settles into
+       a metronome. Durations are slow: a cat in no hurry. */
+    /* per-letter footing: half = how far from the centre the cat
+       walks to on a wide flat top (paws stay on the glyph);
+       narrow/pointed letters have no walk, only balance */
+    var FOOT = [
+      { walk: 0 },        /* A — pointed peak: balance */
+      { walk: 0.19 },     /* H — two flat stems: walk */
+      { walk: 0.25 },     /* M — widest top: walk, sit mid-way */
+      { walk: 0 },        /* A — balance */
+      { walk: 0.18 },     /* D — flat top: walk */
+      { walk: 0.17 },     /* R — flat top: walk */
+      { walk: 0 },        /* I — narrow stem: balance */
+      { walk: 0 },        /* Z — top bar: balance */
+      { walk: 0.18 },     /* K — flat top: walk */
+      { walk: 0 }         /* Y — fork: balance, reach */
+    ];
+    function buildTimeline() {
+      if (!anchors) return;
+      var key = (stacked ? "s" : "i") + anchors.map(function (a) {
+        return a.x.toFixed(2) + "," + a.y.toFixed(2);
+      }).join(";");
+      if (key === segKey) return;
+      segKey = key;
+      var list = [], t = 0, seed = 0, hopIdx = 0;
+      var curIdx = 0, curOff = 0;
+      function push(kind, from, to, facing, dur, opt) {
+        list.push([t, t + dur, kind, from, to, facing, seed++, opt || {}]);
+        t += dur;
+      }
+      function jit(n, amt) { return 1 + (rnd(n) - 0.5) * 2 * amt; }
+      /* a segment spent in place at the current footing */
+      function stay(kind, facing, dur, opt) {
+        opt = opt || {};
+        opt.fx = curOff; opt.tx = curOff;
+        push(kind, curIdx, curIdx, facing, dur, opt);
+      }
+      /* walk along the current letter's top to a new offset.
+         Gait cycles follow the distance (one cycle carries the
+         body ~0.21em) and the paw swing amplitude is set so a
+         planted paw travels backward at exactly body speed. */
+      function walkTo(off, facing) {
+        var d = Math.abs(off - curOff);
+        if (d < 0.01) return;
+        var cycles = Math.max(1, Math.round(
+          d / 0.21 + (rnd(seed * 11 + 3) - 0.5) * 0.7));
+        push("walk", curIdx, curIdx, facing,
+             d / 0.135 * jit(seed * 3 + 1, 0.09),
+             { fx: curOff, tx: off, cycles: cycles,
+               amp: d * 0.62 / (2 * cycles) / 0.0072917 });
+        curOff = off;
+      }
+      /* gather, hop the gap, land on the target footing and
+         absorb — ready to walk on or balance where it lands */
+      function hopTo(idx, off, facing, big) {
+        var d = Math.hypot(
+          anchors[idx].x + off - (anchors[curIdx].x + curOff),
+          anchors[idx].y - anchors[curIdx].y);
+        var h = hopIdx++;
+        var r1 = rnd(h * 7 + 2), r2 = rnd(h * 7 + 3), r3 = rnd(h * 7 + 5);
+        stay("crouch", facing,
+             (big ? 0.78 : 0.54 + d * 0.08) * jit(h * 7 + 1, 0.12),
+             { h: 0.92 + r1 * 0.22 });
+        push("flight", curIdx, idx, facing,
+             clamp(0.52 + d * 0.24, 0.58, big ? 1.28 : 0.88) *
+               (0.95 + r2 * 0.12),
+             { fx: curOff, tx: off, h: 0.92 + r1 * 0.22 });
+        curIdx = idx; curOff = off;
+        stay("land", facing,
+             (big ? 0.6 : 0.46) * jit(h * 7 + 4, 0.14));
+      }
+      /* cross a wide letter: land at its near edge (done by the
+         hop), walk its top, stop at the far edge ready to hop */
+      function cross(idx, facing) {
+        walkTo(facing * FOOT[idx].walk, facing);
+      }
+      function entry(idx, facing) { return -facing * FOOT[idx].walk; }
+
+      /* ---- outbound: A H M A D R I Z K Y ---- */
+      stay("balance", 1, 1.4 * jit(23, 0.16), { wobble: 1 });       /* on the A peak */
+      hopTo(1, entry(1, 1), 1); cross(1, 1);         /* walk the H */
+      hopTo(2, entry(2, 1), 1);
+      walkTo(0, 1);                                  /* walk to mid-M */
+      stay("settle", 1, 0.72 * jit(27, 0.12));
+      stay("sit", 1, 3.6 * jit(29, 0.12));                           /* sit, lick a paw */
+      stay("stand", 1, 0.88 * jit(33, 0.12));
+      cross(2, 1);                                   /* walk off the M */
+      hopTo(3, 0, 1);
+      stay("balance", 1, 1.25 * jit(31, 0.15), { wobble: 1 });
+      hopTo(4, entry(4, 1), 1); cross(4, 1);         /* walk the D */
+      if (stacked) {
+        stay("turn", 1, 1.24 * jit(73, 0.06));                       /* turn on the D */
+        hopTo(5, entry(5, 1), -1, true);             /* leap down to R */
+        stay("turn", -1, 1.24 * jit(79, 0.06));                      /* face along line 2 */
+      } else {
+        hopTo(5, entry(5, 1), 1);
+      }
+      cross(5, 1);                                   /* walk the R */
+      hopTo(6, 0, 1);
+      stay("balance", 1, 1.3 * jit(37, 0.15), { wobble: 1.15 });  /* I stem */
+      hopTo(7, 0, 1);
+      stay("balance", 1, 1.15 * jit(41, 0.15), { wobble: 0.85 }); /* Z bar */
+      hopTo(8, entry(8, 1), 1); cross(8, 1);         /* walk the K */
+      hopTo(9, 0, 1);
+      stay("balance", 1, 1.0 * jit(59, 0.16), { wobble: 0.9 });     /* steady on the Y */
+      stay("reach", 1, 2.0 * jit(61, 0.1));                         /* pat the fork */
+      stay("turn", 1, 1.24 * jit(73, 0.06));                         /* turn on the Y */
+
+      /* ---- return: Y K Z I R D A M H A ---- */
+      hopTo(8, entry(8, -1), -1); cross(8, -1);      /* walk the K back */
+      hopTo(7, 0, -1);
+      stay("balance", -1, 1.1 * jit(43, 0.15), { wobble: 0.85 });
+      hopTo(6, 0, -1);
+      stay("balance", -1, 1.25 * jit(47, 0.15), { wobble: 1.15 });
+      hopTo(5, entry(5, -1), -1); cross(5, -1);      /* walk the R back */
+      if (stacked) {
+        hopTo(0, 0, -1, true);                       /* leap up to the A */
+      } else {
+        hopTo(4, entry(4, -1), -1); cross(4, -1);    /* walk the D back */
+        hopTo(3, 0, -1);
+        stay("balance", -1, 1.2 * jit(53, 0.15), { wobble: 1 });
+        hopTo(2, entry(2, -1), -1);
+        walkTo(0, -1);                               /* walk to mid-M */
+        stay("perch", -1, 1.75 * jit(67, 0.15));                      /* a long look around */
+        cross(2, -1);                                /* walk off the M */
+        hopTo(1, entry(1, -1), -1); cross(1, -1);    /* walk the H back */
+        hopTo(0, 0, -1);
+        stay("balance", -1, 0.95 * jit(71, 0.16), { wobble: 1 });
+      }
+      stay("turn", -1, 1.24 * jit(79, 0.06));                        /* face right, loop */
+      /* keep the cat's place in the loop across a rebuild (resize,
+         font swap) instead of teleporting it to the A */
+      if (segs && loopDur > 0 && popStart !== null) {
+        var frac = ((active - popStart - 0.7) % loopDur) / loopDur;
+        if (frac < 0) frac += 1;
+        popStart = active - 0.7 - frac * t;
+      }
+      segs = list;
+      loopDur = t;
+    }
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    window.addEventListener("load", measure);
+    var resizeTimer = null;
+    window.addEventListener("resize", function () {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(measure, 150);
+    });
+    if (!motionOn) return;
+
+    /* resting drawing, restored if reduced motion switches on */
+    var restD = {};
+    ["tail", "body", "bn", "bf", "fn", "ff"].forEach(function (k) {
+      restD[k] = el[k].getAttribute("d");
+    });
+    var restHead = el.head.getAttribute("transform");
+    var restPaws = {};
+    ["pawFn", "pawFf", "pawBn", "pawBf"].forEach(function (k) {
+      restPaws[k] = el[k].getAttribute("transform");
+    });
+
+    cat.classList.add("cat-live");
+    var prevKind = "";
+    /* soft-follow state: the head trails the body a beat, ears
+       flop looser still, pitch and squash settle with weight,
+       and each tail point lags the one before it so a wave
+       travels down the ribbon and the tip arrives last */
+    var cur = {
+      pitch: 0, squash: 1, squashV: 0,
+      headX: 68, headY: 23, headRot: -4,
+      earL: 0, earLV: 0, earR: 0, earRV: 0,
+      lookX: 0.8, lookY: -0.3,
+      breathAmp: 1, tailAmp: 0.55, tailSway: 0, headRate: 11
+    };
+    var tailPts = POSES.stand.t.map(function (p) { return [p[0], p[1]]; });
+    /* per-frame turn state, reset every frame: how front-facing
+       the drawing is (drives the second eye, centred nose and
+       leg-width blend), faster head/tail follow while turning so
+       nothing lags across the facing swap, and the slow blink
+       as it looks at the viewer mid-turn */
+    var frontAmt = 0, tailFollow = 1, turnBlink = 0;
+    var prevFlipSign = 1;
+    var nextBlink = 2.4 + Math.random() * 2.6;
+    var blinkStart = -1;
+    var last = null;
+    var raf = 0;
+    var stopped = false;
+
+    function setTransform(elx, str) {
+      if (elx._ct !== str) { elx._ct = str; elx.style.transform = str; }
+    }
+    function setOpacity(elx, str) {
+      if (elx._co !== str) { elx._co = str; elx.style.opacity = str; }
+    }
+    function setD(elx, str) {
+      if (elx._cd !== str) { elx._cd = str; elx.setAttribute("d", str); }
+    }
+    function f2(v) { return Math.round(v * 100) / 100; }
+
+    /* smooth closed outline through points (Catmull-Rom) */
+    function closedPath(pts) {
+      var n = pts.length, d = "M" + f2(pts[0][0]) + " " + f2(pts[0][1]);
+      for (var i = 0; i < n; i++) {
+        var p0 = pts[(i - 1 + n) % n], p1 = pts[i];
+        var p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+        d += "C" + f2(p1[0] + (p2[0] - p0[0]) / 6) + " " + f2(p1[1] + (p2[1] - p0[1]) / 6) +
+             " " + f2(p2[0] - (p3[0] - p1[0]) / 6) + " " + f2(p2[1] - (p3[1] - p1[1]) / 6) +
+             " " + f2(p2[0]) + " " + f2(p2[1]);
+      }
+      return d + "Z";
+    }
+    /* tapered ribbon along a centreline: one flowing shape with
+       no segments, used for the tail and for each whole leg */
+    function ribbonPath(pts, w0, w1) {
+      var n = pts.length, left = [], right = [];
+      for (var i = 0; i < n; i++) {
+        var a = pts[Math.max(0, i - 1)], b = pts[Math.min(n - 1, i + 1)];
+        var dx = b[0] - a[0], dy = b[1] - a[1];
+        var len = Math.hypot(dx, dy) || 1;
+        var w = lerp(w0, w1, i / (n - 1)) / 2;
+        left.push([pts[i][0] - dy / len * w, pts[i][1] + dx / len * w]);
+        right.push([pts[i][0] + dy / len * w, pts[i][1] - dx / len * w]);
+      }
+      var outline = left.concat(right.reverse());
+      var d = "M" + f2(outline[0][0]) + " " + f2(outline[0][1]);
+      for (var j = 1; j < outline.length; j++) {
+        var p0 = outline[Math.max(0, j - 2)], p1 = outline[j - 1];
+        var p2 = outline[j], p3 = outline[Math.min(outline.length - 1, j + 1)];
+        d += "C" + f2(p1[0] + (p2[0] - p0[0]) / 6) + " " + f2(p1[1] + (p2[1] - p0[1]) / 6) +
+             " " + f2(p2[0] - (p3[0] - p1[0]) / 6) + " " + f2(p2[1] - (p3[1] - p1[1]) / 6) +
+             " " + f2(p2[0]) + " " + f2(p2[1]);
+      }
+      return d + "Z";
+    }
+    /* one leg as a single bent shape: root, a knee/elbow that
+       folds more the more the leg is compressed, and the paw */
+    function legPath(key) {
+      var root = pose.r[key], paw = pose.p[key];
+      var front = key[0] === "f";
+      var len = Math.hypot(paw[0] - root[0], paw[1] - root[1]);
+      var bend = clamp(1.75 - len / 15, 0.15, 1.2);
+      var kx = (root[0] + paw[0]) / 2 + (front ? -3.6 : 4.6) * bend;
+      var ky = (root[1] + paw[1]) / 2;
+      var pts = [];
+      for (var i = 0; i <= 6; i++) {
+        var u = i / 6, v = 1 - u;
+        pts.push([
+          v * v * root[0] + 2 * v * u * kx + u * u * paw[0],
+          v * v * root[1] + 2 * v * u * ky + u * u * paw[1]
+        ]);
+      }
+      var near = key[1] === "n";
+      return ribbonPath(pts,
+        lerp(LEG_W[key][0], near ? 11 : 9.75, frontAmt),
+        lerp(LEG_W[key][1], near ? 5.8 : 5.2, frontAmt));
+    }
+    /* tail centreline sampled smoothly through its five points */
+    function tailPath() {
+      var pts = [];
+      for (var i = 0; i < 4; i++) {
+        var p0 = tailPts[Math.max(0, i - 1)], p1 = tailPts[i];
+        var p2 = tailPts[i + 1], p3 = tailPts[Math.min(4, i + 2)];
+        for (var j = 0; j < 4; j++) {
+          var u = j / 4, u2 = u * u, u3 = u2 * u;
+          pts.push([
+            0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * u +
+              (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * u2 +
+              (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * u3),
+            0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * u +
+              (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * u2 +
+              (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * u3)
+          ]);
+        }
+      }
+      pts.push(tailPts[4]);
+      return ribbonPath(pts, 7.6, 3.6);
+    }
+
+    function frame(now) {
+      if (stopped) return;
+      raf = window.requestAnimationFrame(frame);
+      if (last === null) { last = now; return; }
+      var dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      if (dt <= 0 || hero.classList.contains("hero-paused") || !anchors || !segs) return;
+      active += dt;
+
+      /* entrance: fade and settle onto the A once the letters
+         have landed — no pop, it was always there */
+      if (popStart === null &&
+          (hero.classList.contains("hero-revealed") || active > 3.4)) {
+        popStart = active;
+      }
+      var pos = { x: anchors[0].x, y: anchors[0].y };
+      var flip = 1, popScale = 0.96, popOpacity = 0;
+      var pitchT = 0, squashT = 1, earT = 0;
+      var lookXT = 0.8, lookYT = -0.3;
+      var breathBase = Math.sin(active * 2.3) * 0.32;
+      var breathT = 1, tailWave = 0.55, tailSwayT = 0;
+      var headRateT = 11;
+      var lickNow = 0, tongue = 0;
+      frontAmt = 0; tailFollow = 1; turnBlink = 0;
+      var kind = "pop";
+      setPose(POSES.stand);
+
+      if (popStart !== null) {
+        var sincePop = active - popStart;
+        if (sincePop < 0.7) {
+          var pu = clamp01(sincePop / 0.7);
+          popScale = 0.96 + 0.04 * smoother(pu);
+          popOpacity = smoother(clamp01(sincePop / 0.5));
+          pos.y += 0.018 * (1 - smoother(pu));
+        } else {
+          popScale = 1;
+          popOpacity = 1;
+          var t = (sincePop - 0.7) % loopDur;
+          var seg = segs[segs.length - 1];
+          for (var i = 0; i < segs.length; i++) {
+            if (t >= segs[i][0] && t < segs[i][1]) { seg = segs[i]; break; }
+          }
+          var dur = seg[1] - seg[0];
+          var u = clamp01((t - seg[0]) / dur);
+          kind = seg[2];
+          var from = anchors[seg[3]], to = anchors[seg[4]];
+          flip = seg[5];
+          /* micro-behaviour (glance, tap, twitch, wiggle timing)
+             re-rolls every loop, so the cycle never repeats
+             robotically even though the route does */
+          var loopIdx = Math.floor((sincePop - 0.7) / loopDur);
+          var seed = seg[6] + loopIdx * 131;
+          var opt = seg[7] || {};
+          var fromX = from.x + (opt.fx || 0);
+          var toX = to.x + (opt.tx || 0);
+          pos = { x: fromX, y: from.y };
+
+          if (kind === "land" && prevKind === "flight") {
+            /* touchdown: ears and squash absorb it softly */
+            cur.squashV -= 0.55;
+            cur.earLV += 55; cur.earRV += 65;
+            if (Math.random() < 0.5) nextBlink = active + 0.22;
+          }
+          if (kind === "crouch" && prevKind !== "crouch") {
+            /* eyes lock on; blinking pauses while it loads */
+            nextBlink = Math.max(nextBlink, active + dur + 0.4);
+          }
+
+          if (kind === "perch") {
+            /* a long living pause: breathing, a weight shift, the
+               eyes dart to the next letter and the head follows,
+               one ear twitch, one tail-tip flick, a small paw
+               adjustment, sometimes a slow look down at its paws.
+               Every event re-times itself each loop (seed). */
+            var gazeAt = 0.22 + rnd(seed * 3 + 1) * 0.32;
+            var downAt = 0.58 + rnd(seed * 3 + 2) * 0.28;
+            var glance = gauss(u, gazeAt, 0.15);
+            var lookDown = gauss(u, downAt, 0.13);
+            setPose(POSES.stand);
+            morphTo(POSES.perch,
+              (0.35 + 0.65 * glance) *
+              (1 - 0.75 * smoother(clamp01((u - 0.85) / 0.15))));
+            pos.x += flip * 0.004 * Math.sin(Math.PI * u) *
+                     Math.sin(active * 1.1 + seed * 2.3);
+            pitchT = -1.5 * glance + 2.5 * lookDown;
+            pose.h[1] += 2.2 * lookDown;
+            pose.h[3] += 9 * lookDown - pitchT * 0.4;
+            lookXT = 1.45 * glance - 0.2 * lookDown + 0.3;
+            lookYT = -0.65 * glance + 1.05 * lookDown;
+            var stepAt = 0.55 + rnd(seed * 7 + 6) * 0.3;
+            var pawStep = gauss(u, stepAt, 0.07);
+            pose.p.fn[1] -= 2.4 * pawStep;
+            pose.p.fn[0] += 1.8 * pawStep;
+            var twitchAt = 0.15 + rnd(seed * 5 + 4) * 0.7;
+            earT = -9 * gauss(u, twitchAt, 0.03);
+            tailWave = 0.55 + 1.5 * gauss(
+              u, 0.2 + rnd(seed * 5 + 3) * 0.65, 0.05);
+            breathT = 0.9;
+            headRateT = 12;
+          } else if (kind === "walk") {
+            /* Walking the flat top of a wide letter. Paws step in
+               a cat's lateral sequence — hind-near, front-near,
+               hind-far, front-far — planted for 62% of the cycle.
+               Body travel follows a quintic profile whose end
+               velocities match the landing before and the crouch
+               after, and the gait phase is driven by that same
+               profile, so a planted paw moves backward at exactly
+               body speed at every instant: no sliding, no skating,
+               and no velocity click at either end. The swing is a
+               Hermite curve whose end slopes equal the stance
+               speed — the paw toes off still travelling backward,
+               folds, protracts, then retracts to meet the ground
+               already moving at ground speed, the way a real cat
+               lands a step. Lift rises and settles with zero end
+               velocity (a soft tap, never a slap). Stride gathers
+               over the first cycle and collects over the last, so
+               paws arrive under the body ready to crouch. The
+               body bobs twice per cycle, shoulders and hips
+               undulate out of phase, the head counter-bobs to
+               stay level in space (cats stabilise the head), and
+               the tail sways with the gait. Near the edge the
+               gaze drops to the gap it is about to hop. */
+            setPose(POSES.stand);
+            var prof = prof5(u, 0.25, 0.42);
+            pos.x = lerp(fromX, toX, prof);
+            pos.y = lerp(from.y, to.y, prof);
+            var cycles = opt.cycles || 2;
+            var phase = cycles * prof;
+            var phase0 = (rnd(seed * 7 + 1) - 0.5) * 0.3;
+            var phaseG = phase + phase0;
+            var envW = Math.min(0.55, cycles * 0.4);
+            var strideEnv = smoother(clamp01(phase / envW)) *
+              (1 - 0.96 * smoother(
+                clamp01((phase - (cycles - envW)) / envW)));
+            var amp = (opt.amp || 8) * strideEnv;
+            var duty = 0.62;
+            var gait = { bn: 0, fn: 0.25, bf: 0.5, ff: 0.75 };
+            var swingSlope = -2 * (1 - duty) / duty;
+            LEGS.forEach(function (k) {
+              var ph = (phaseG + gait[k]) % 1;
+              if (ph < 0) ph += 1;
+              var paw = pose.p[k];
+              var offX, lift = 0;
+              if (ph < duty) {
+                offX = amp * (1 - 2 * ph / duty);
+              } else {
+                var sw = (ph - duty) / (1 - duty);
+                var s2 = sw * sw, s3 = s2 * sw;
+                offX = amp * ((2 * s3 - 3 * s2 + 1) * -1 +
+                  (s3 - 2 * s2 + sw) * swingSlope +
+                  (-2 * s3 + 3 * s2) * 1 +
+                  (s3 - s2) * swingSlope);
+                var liftShape = Math.sin(
+                  Math.PI * Math.pow(sw, 0.85));
+                lift = (k[0] === "f" ? 5.2 : 4.4) *
+                       liftShape * liftShape * strideEnv;
+                paw[1] -= lift;
+              }
+              paw[0] += offX;
+              /* shoulder and hip travel a little with their paw */
+              pose.r[k][0] += offX * 0.16;
+              pose.r[k][1] -= lift * 0.1;
+            });
+            var bobW = 0.5 - 0.5 * Math.cos(phaseG * 4 * Math.PI);
+            pos.y -= 0.0038 * bobW * strideEnv;
+            pitchT = 1.2 * Math.sin(phaseG * 2 * Math.PI + 0.6) *
+                     strideEnv;
+            pose.b[3][1] += 0.55 *
+              Math.sin(phaseG * 2 * Math.PI + 2.2) * strideEnv;
+            pose.b[1][1] += 0.55 *
+              Math.sin(phaseG * 2 * Math.PI + 0.4) * strideEnv;
+            pose.b[2][1] += 0.3 *
+              Math.sin(phaseG * 2 * Math.PI + 1.3) * strideEnv;
+            /* head stays level while the body bobs under it */
+            pose.h[1] += (0.52 * bobW - 0.26) * strideEnv;
+            pose.h[0] += 0.4 *
+              Math.sin(phaseG * 2 * Math.PI + 1.0) * strideEnv;
+            pose.h[3] += -pitchT * 0.55 + 1.1 *
+              Math.sin(phaseG * 2 * Math.PI) * strideEnv;
+            squashT = 1 + 0.005 *
+              Math.sin(phaseG * 4 * Math.PI + 1) * strideEnv;
+            var gapLook = smoother(clamp01((u - 0.76) / 0.24));
+            earT = -3 - 2.5 * gapLook + 2.5 *
+              Math.sin(phaseG * 4 * Math.PI + 2) * strideEnv;
+            lookXT = 1.3 - 0.35 * gapLook;
+            lookYT = 0.1 + 0.95 * gapLook +
+                     0.18 * Math.sin(phaseG * 2 * Math.PI + 2);
+            tailWave = 0.75;
+            tailSwayT = Math.sin(phaseG * 2 * Math.PI + 0.9) *
+                        strideEnv;
+            breathT = 0.85;
+            headRateT = 16;
+          } else if (kind === "balance") {
+            /* Nothing to walk on here — a pointed peak, a narrow
+               stem, a fork. It lands dead-centre and steadies
+               itself: paws tucked in close under the body, a
+               damped sway that settles rather than metronomes,
+               the tail swinging opposite as counterweight, one
+               paw tapping carefully for grip and a smaller
+               correction from the other, head down watching the
+               footing then up to judge the next gap. The whole
+               pose gathers in and releases back to neutral, so
+               neither the landing nor the crouch clicks. */
+            var wob = opt.wobble || 1;
+            var bEnv = smoother(clamp01(u / 0.16)) *
+                       (1 - smoother(clamp01((u - 0.8) / 0.2)));
+            setPose(POSES.stand);
+            morphTo(POSES.perch, 0.38 * bEnv);
+            pose.p.fn[0] -= 4.5 * bEnv;
+            pose.p.ff[0] -= 3.5 * bEnv;
+            pose.p.bn[0] += 4.5 * bEnv;
+            pose.p.bf[0] += 3.5 * bEnv;
+            var swayPh = rnd(seed * 3 + 2) * 6.28;
+            var swayB = Math.sin(u * Math.PI * 2.4 + swayPh) *
+                          Math.exp(-u * 1.1) +
+                        0.32 * Math.sin(u * Math.PI * 5.3 + swayPh * 2) *
+                          Math.exp(-u * 2.2);
+            pos.x += flip * 0.007 * wob * swayB * bEnv;
+            pos.y += 0.0022 * Math.abs(swayB) * bEnv;
+            pitchT = 2.4 * wob *
+              Math.sin(u * Math.PI * 2.4 + swayPh + 0.7) *
+              Math.exp(-u * 1.1) * bEnv;
+            var tapAt = 0.28 + rnd(seed * 5 + 1) * 0.34;
+            var tapB = gauss(u, tapAt, 0.085) * bEnv;
+            pose.p.fn[1] -= 3.8 * tapB;
+            pose.p.fn[0] += 2.4 * tapB;
+            var tapB2 = gauss(u, tapAt + 0.27, 0.065) * bEnv;
+            pose.p.ff[1] -= 2.2 * tapB2;
+            pose.p.ff[0] += 1.4 * tapB2;
+            var downB = (1 - smoother(clamp01((u - 0.5) / 0.32))) * bEnv;
+            pose.h[1] += 2.0 * downB;
+            pose.h[3] += 8 * downB - pitchT * 0.5;
+            pose.h[0] -= 1.2 * swayB * bEnv;
+            lookXT = lerp(1.55, 0.45, downB) +
+                     0.4 * gauss(u, 0.7, 0.07);
+            lookYT = lerp(-0.85, 1.1, downB);
+            earT = -6 * bEnv -
+              7 * gauss(u, 0.2 + rnd(seed * 9 + 4) * 0.6, 0.028);
+            squashT = 1 - 0.006 * bEnv;
+            tailWave = 1.5 * wob;
+            tailSwayT = -swayB * 1.5 * bEnv;
+            breathT = 0.65;
+            headRateT = 14;
+          } else if (kind === "settle" || kind === "sit" || kind === "stand") {
+            /* the sitting cat is the same drawing, morphed: haunches
+               sink, spine rises, tail wraps around the front */
+            var sitAmt = kind === "sit" ? 1 :
+              kind === "settle" ? smoother(u) : 1 - smoother(u);
+            pos.x += flip * 0.05 * sitAmt;
+            if (kind === "settle") {
+              poseKeys(u, [[0, "stand"], [1, "sit"]]);
+              lookXT = lerp(1.1, 0.5, smoother(u));
+              lookYT = lerp(0.3, 0.6, smoother(u));
+              earT = -3 * Math.sin(Math.PI * u);
+              breathT = 0.85;
+              headRateT = 12;
+            } else if (kind === "stand") {
+              /* waking stretch: front paws reach far forward,
+                 butt up, then gather back to standing; the gaze
+                 lifts and locks onto the way ahead as it rises */
+              poseKeys(u, [[0, "sit"], [0.42, "wake"], [1, "stand"]]);
+              var stretchW = Math.sin(Math.PI * clamp01(u * 1.05));
+              pitchT = -2.2 * stretchW * stretchW;
+              earT = -6 * stretchW * stretchW;
+              lookXT = lerp(0.3, 1.25, smoother(clamp01((u - 0.35) / 0.6)));
+              lookYT = lerp(0.4, -0.4, smoother(clamp01((u - 0.35) / 0.6)));
+              breathT = 0.9;
+              headRateT = 12;
+            } else {
+              setPose(POSES.sit);
+              /* two slow bouts of paw-licking, re-timed a little
+                 each loop: the paw rises to the mouth, the head
+                 dips down to meet it and bobs gently, tongue
+                 flicking, eyes shut; between bouts it rests, one
+                 ear twitches, and the gaze darts once to the side */
+              var boutShift = (rnd(seed * 3 + 9) - 0.5) * 0.05;
+              var bout = smoother(clamp01((u - 0.16 - boutShift) / 0.1)) *
+                         (1 - smoother(clamp01((u - 0.44 - boutShift) / 0.09))) +
+                         smoother(clamp01((u - 0.58 + boutShift) / 0.1)) *
+                         (1 - smoother(clamp01((u - 0.86 + boutShift) / 0.09)));
+              lickNow = clamp01(bout);
+              var bob = Math.sin(active * 6.4) * lickNow;
+              morphTo(POSES.lick, lickNow * (0.92 + 0.08 * bob));
+              pose.h[1] += 0.7 * bob;
+              pose.h[3] += 2.2 * bob;
+              tongue = lickNow * Math.pow(
+                Math.max(0, Math.sin(active * 6.4 + 1.1)), 2);
+              lookXT = 0.35 + 0.25 * Math.sin(active * 0.7) *
+                         (1 - lickNow) +
+                       (rnd(seed * 11 + 2) > 0.5 ? 0.85 : -0.55) *
+                         gauss(u, 0.52, 0.055) * (1 - lickNow);
+              lookYT = 0.2;
+              earT = -4 * lickNow -
+                8 * gauss(u, 0.52 + boutShift, 0.022);
+              tailWave = 0.4 + 1.2 *
+                gauss(u, 0.9 + rnd(seed * 13 + 5) * 0.07, 0.035);
+              breathT = 0.75;
+              headRateT = 9;
+            }
+            squashT = 1 - 0.01 * sitAmt;
+          } else if (kind === "crouch") {
+            /* anticipation in three calm beats: walking momentum
+               carries it in (the load curve starts already moving,
+               matching the walk's exit speed), weight rocks back
+               and the body sinks, butt rising, shoulders dropping,
+               gaze locked on the target; a loaded hold with the
+               smallest butt wiggle, quickening as it commits;
+               then it fires. The wiggle is a hint, not a dance. */
+            var load = u < 0.78 ? prof5(u / 0.78, 0.38, 0.14) * 0.94
+                                 : 0.94 + 0.06 * smoother((u - 0.78) / 0.22);
+            setPose(POSES.stand);
+            morphTo(POSES.crouch, load);
+            var wigEnv = Math.pow(
+              Math.sin(Math.PI * clamp01((u - 0.36) / 0.62)), 1.5);
+            var wigPh = 6.2832 * (1.5 * u + 1.9 * u * u +
+                        rnd(seed * 7 + 3) * 0.4);
+            var wig = Math.sin(wigPh) * 0.5 * wigEnv;
+            pose.b[0][0] += wig; pose.b[10][0] += wig; pose.b[11][0] += wig;
+            pose.b[0][1] += Math.abs(Math.cos(wigPh)) * 0.35 * wigEnv;
+            pose.t[0][0] += wig;
+            /* momentum carries it a touch forward first, then
+               the weight rocks back over the hind paws */
+            pos.x += flip * (0.010 * Math.sin(Math.PI * clamp01(u * 1.15)) -
+                             0.015 * load);
+            pos.y += 0.005 * load;
+            pitchT = 3 * load;
+            pose.h[3] -= 3 * load;
+            squashT = 1 - 0.035 * load;
+            earT = -8 * load;
+            lookXT = 1.6; lookYT = -1.0;
+            breathT = 1 - 0.85 * load;
+            tailWave = 0.35;
+            tailSwayT = wig * 0.5;
+            headRateT = 15;
+          } else if (kind === "flight") {
+            /* a low, weighted hop: the centre of mass follows a
+               plain parabola, horizontal travel accelerating out
+               of the crouch and carrying into the landing (never
+               a constant-speed slide), and the drawing flows
+               crouch, stretch, arch, descent with overlapping
+               morphs while the body pitches with its momentum.
+               It touches down still travelling, a little behind
+               the footing — the landing segment carries the body
+               the rest of the way over its front paws. */
+            var gap = Math.hypot(toX - fromX, to.y - from.y);
+            var hgt = clamp(gap * 0.2, 0.09, 0.3) * (opt.h || 1);
+            var startX = fromX - 0.015 * flip;
+            var endX = toX - 0.038 * flip;
+            pos.x = lerp(startX, endX, prof5(u, 0.38, 0.85));
+            pos.y = lerp(from.y + 0.005, to.y, u) - hgt * 4 * u * (1 - u);
+            var dxdu = Math.abs(endX - startX) * prof5d(u, 0.38, 0.85);
+            var dydu = (to.y - from.y - 0.005) - hgt * 4 * (1 - 2 * u);
+            pitchT = clamp(Math.atan2(dydu, dxdu + 0.22) *
+                           180 / Math.PI * 0.55, -13, 11);
+            poseKeys(u, [[0, "crouch"], [0.18, "stretch"],
+                         [0.45, "arch"], [0.72, "descent"], [1, "descent"]]);
+            squashT = 1 - 0.03 * (1 - smoother(clamp01(u / 0.18))) +
+                      0.02 * gauss(u, 0.24, 0.15) -
+                      0.01 * gauss(u, 0.55, 0.2) +
+                      0.012 * gauss(u, 0.9, 0.13);
+            earT = -8 - 6 * smoother(clamp01(u / 0.22)) +
+                   7 * smoother(clamp01((u - 0.7) / 0.3));
+            lookXT = 1.5;
+            lookYT = lerp(-0.9, 1.1, smoother(u));
+            breathT = 0.15;
+            tailWave = 0.3;
+            tailSwayT = -0.45 * Math.sin(Math.PI * u);
+            headRateT = 18;
+          } else if (kind === "land") {
+            /* front paws touch first, still travelling: the body
+               carries forward over them and sinks as the elbows
+               fold — fast at first, easing out — then the legs
+               extend and it rises back to standing height on its
+               footing, one soft overshoot, ready to walk on.
+               Every target here is a continuous curve, so the
+               squash spring is fed, never stepped. */
+            poseKeys(u, [[0, "descent"], [0.3, "land"], [1, "stand"]]);
+            pos.x += flip * -0.038 * (1 - prof5(u, 2.0, 0));
+            var sink = u < 0.38 ? prof5(u / 0.38, 1.7, 0)
+                                : 1 - smoother((u - 0.38) / 0.62);
+            pos.y += 0.016 * sink;
+            pose.h[1] += 1.5 * sink;
+            pose.h[3] += 3 * sink;
+            pitchT = 7 * (1 - prof5(u, 1.5, 0)) -
+                     1.6 * gauss(u, 0.55, 0.2);
+            squashT = 1 - 0.04 * gauss(u, 0.3, 0.2) +
+                      0.01 * gauss(u, 0.78, 0.16);
+            earT = -7 + 12 * smoother(clamp01(u / 0.35)) -
+                   5 * smoother(clamp01((u - 0.55) / 0.45));
+            lookXT = 1.15; lookYT = lerp(0.85, 0.15, smoother(u));
+            tailWave = 1.0;
+            tailSwayT = 0.5 * gauss(u, 0.35, 0.25);
+            breathT = 0.7;
+            headRateT = 14;
+          } else if (kind === "reach") {
+            /* on the Y: lean out over the fork, one paw reaching
+               down into it and patting twice, slow and deliberate
+               (re-timed each loop), head following the paw down,
+               tail as counterweight, then gathering back up */
+            var rEnv = smoother(clamp01(u / 0.25)) *
+                       (1 - smoother(clamp01((u - 0.78) / 0.22)));
+            setPose(POSES.stand);
+            morphTo(POSES.reach, rEnv);
+            var patAt = 0.34 + rnd(seed * 7 + 2) * 0.08;
+            var tap = rEnv * (gauss(u, patAt, 0.075) +
+                              0.8 * gauss(u, patAt + 0.24, 0.07));
+            pose.p.fn[1] -= 3.4 * tap;
+            pose.p.fn[0] -= 1.2 * tap;
+            pos.x += flip * 0.03 * rEnv;
+            pos.y += 0.004 * rEnv;
+            pitchT = 4.5 * rEnv + 1.1 * tap;
+            pose.h[1] += 1.4 * tap;
+            pose.h[3] += 4 * tap;
+            earT = 3 * rEnv - 4 * tap;
+            lookXT = 0.9; lookYT = 1.25 * rEnv + 0.3 * tap;
+            squashT = 1 - 0.008 * rEnv;
+            tailWave = 0.7;
+            tailSwayT = -0.6 * rEnv;
+            breathT = 0.8;
+            headRateT = 13;
+          } else if (kind === "turn") {
+            /* Turn around in place, never a mirror flip. It stops
+               and settles, eyes glance back over the shoulder,
+               then the head turns first — through a front-facing
+               pose, looking at the viewer for a beat — while the
+               body follows, narrowing as it comes round, stepping
+               small alternating steps in place with a sway. The
+               tail sweeps round behind the body — disappearing
+               behind it at the front pose, tip peeking out, then
+               emerging on the other side, finishing last. Head, body
+               and tail each reach the symmetric front drawing at
+               the same midpoint (and dwell there: every curve's
+               velocity is ~0), so the facing sign swaps under a
+               drawing that mirrors onto itself. Then a breath,
+               facing the new way, before whatever comes next. */
+            var r = smoother(clamp01((u - 0.16) / 0.62));
+            var rh = u < 0.47
+              ? 0.5 * smoother(clamp01((u - 0.08) / 0.39))
+              : 0.5 + 0.5 * smoother(clamp01((u - 0.47) / 0.27));
+            var bodyF = Math.sin(Math.PI * r);
+            var headF = Math.sin(Math.PI * rh);
+            frontAmt = headF;
+            headRateT = 20;
+            tailFollow = 2.2;
+            /* width narrows toward the front pose, then opens
+               back out facing the other way — never to zero */
+            var mag = 1 - 0.12 * bodyF;
+            flip = seg[5] * (r < 0.5 ? mag : -mag);
+            /* body and legs morph by bodyF; the head keeps its
+               own leading clock (below) */
+            setPose(POSES.stand);
+            morphTo(POSES.front, bodyF);
+            /* The tail is choreographed in screen space, so its
+               sweep is one continuous arc: raised behind on the
+               old side, curving in behind the body (only the tip
+               peeking out at the front pose), then emerging
+               raised on the new side, finishing last. Converting
+               the screen target back into drawing coordinates
+               (dividing by flip) keeps it continuous across the
+               facing swap. */
+            for (var tqi = 0; tqi < 5; tqi++) {
+              var tStartX = 48 + seg[5] * (POSES.stand.t[tqi][0] - 48);
+              var tEndX = 48 - seg[5] * (POSES.stand.t[tqi][0] - 48);
+              var tMidX = 48 + seg[5] * (POSES.front.t[tqi][0] - 48);
+              var tScreenX, tScreenY;
+              if (u < 0.47) {
+                var tw1 = smoother(clamp01((u - 0.14) / 0.33));
+                tScreenX = lerp(tStartX, tMidX, tw1);
+                tScreenY = lerp(POSES.stand.t[tqi][1],
+                                POSES.front.t[tqi][1], tw1);
+              } else {
+                var tw2 = smoother(clamp01((u - 0.47) / 0.43));
+                tScreenX = lerp(tMidX, tEndX, tw2);
+                tScreenY = lerp(POSES.front.t[tqi][1],
+                                POSES.stand.t[tqi][1], tw2);
+              }
+              pose.t[tqi][0] = 48 + (tScreenX - 48) / flip;
+              pose.t[tqi][1] = tScreenY;
+            }
+            var stepPhase = clamp01((u - 0.18) / 0.66);
+            pose.h[0] = lerp(POSES.stand.h[0], POSES.front.h[0], headF);
+            pose.h[1] = lerp(POSES.stand.h[1], POSES.front.h[1], headF) +
+              0.6 * Math.sin(stepPhase * Math.PI * 3) * (1 - headF * 0.5);
+            pose.h[3] = lerp(POSES.stand.h[3], POSES.front.h[3], headF) +
+              3 * Math.sin(stepPhase * Math.PI * 3) *
+              Math.pow(Math.abs(2 * r - 1), 0.6);
+            /* settle dip as it stops; a whisper of weight shift
+               toward the new direction while it comes round */
+            var settleDip = Math.sin(Math.PI * clamp01(u / 0.18));
+            settleDip *= settleDip;
+            pos.y += 0.004 * settleDip;
+            pos.x -= seg[5] * 0.006 * Math.sin(Math.PI * r);
+            squashT = 1 - 0.018 * settleDip;
+            /* small steps in place: outer pair, inner pair, outer
+               pair again smaller — paws lift in low arcs and tuck
+               slightly in, the body bobbing and swaying over them.
+               Sway fades to nothing at the front pose, where a
+               roll would mirror-jump. */
+            var stepWins = [[0.18, 0.40, ["fn", "bn"], 1],
+                            [0.40, 0.62, ["ff", "bf"], 1],
+                            [0.62, 0.84, ["fn", "bn"], 0.7]];
+            var liftAmt = 0;
+            for (var swi = 0; swi < stepWins.length; swi++) {
+              var win = stepWins[swi];
+              var ww = (u - win[0]) / (win[1] - win[0]);
+              if (ww <= 0 || ww >= 1) continue;
+              var liftS = Math.sin(Math.PI * ww);
+              var lift = liftS * liftS * win[3];
+              liftAmt = Math.max(liftAmt, lift);
+              for (var pwi = 0; pwi < 2; pwi++) {
+                var tpaw = pose.p[win[2][pwi]];
+                tpaw[1] -= 3.4 * lift;
+                tpaw[0] += (48 - tpaw[0]) * 0.05 * lift;
+              }
+            }
+            pos.y -= 0.003 * liftAmt;
+            squashT += 0.008 * liftAmt;
+            pitchT = 2.1 * Math.sin(stepPhase * Math.PI * 3) *
+              Math.sin(Math.PI * stepPhase) *
+              Math.pow(Math.abs(2 * r - 1), 0.6);
+            /* ears flatten as it commits, perk facing the viewer,
+               flatten again coming round, then settle */
+            var glance = smoother(clamp01(u / 0.14));
+            earT = -8 * Math.abs(Math.sin(2 * Math.PI * r)) -
+              5 * glance * (1 - bodyF) * (1 - r);
+            /* eyes: flick back over the shoulder, meet the viewer
+               at the front pose, then look the new way */
+            lookXT = (1 - glance) * 0.8 + glance *
+              lerp(-1.6, 1.3, smoother(clamp01((rh - 0.08) / 0.84)));
+            lookYT = 0.35 * headF -
+              0.3 * smoother(clamp01((u - 0.7) / 0.3));
+            tailWave = 0.25 + 0.4 * (1 - bodyF);
+            /* breath held while turning, back for the pause at
+               the end, facing the new way */
+            breathT = 0.3 + 0.7 * smoother(clamp01((u - 0.82) / 0.18));
+            turnBlink = Math.exp(-Math.pow((u - 0.47) / 0.032, 2));
+          }
+          prevKind = kind;
+        }
+      }
+
+      /* The facing sign swaps once, mid-turn, under the
+         front-facing drawing. Mirror the soft-follow state
+         (tail points, head, ears, pitch, gaze) in the same
+         instant, so every screen position is exactly continuous
+         across the swap — the lagging tail included. */
+      var flipSign = flip < 0 ? -1 : 1;
+      if (flipSign !== prevFlipSign) {
+        if (kind === "turn") {
+          for (var mti = 0; mti < 5; mti++) {
+            tailPts[mti][0] = 96 - tailPts[mti][0];
+          }
+          cur.headX = 96 - cur.headX;
+          cur.headRot = -cur.headRot;
+          var earSwap = cur.earL, earSwapV = cur.earLV;
+          cur.earL = -cur.earR; cur.earLV = -cur.earRV;
+          cur.earR = -earSwap; cur.earRV = -earSwapV;
+          cur.pitch = -cur.pitch;
+          cur.lookX = -cur.lookX;
+        }
+        prevFlipSign = flipSign;
+      }
+
+      /* amplitude targets are themselves damped, so breath,
+         tail energy and head follow never step at a boundary */
+      cur.breathAmp = damp(cur.breathAmp, breathT, 3.5, dt);
+      cur.tailAmp = damp(cur.tailAmp, tailWave, 3, dt);
+      cur.tailSway = damp(cur.tailSway, tailSwayT, 6, dt);
+      cur.headRate = damp(cur.headRate, headRateT, 8, dt);
+      var breath = breathBase * cur.breathAmp;
+      /* breathing moves the back and belly of the drawing itself */
+      pose.b[1][1] -= breath; pose.b[2][1] -= breath * 1.15;
+      pose.b[3][1] -= breath;
+      pose.b[6][1] += breath * 0.5; pose.b[7][1] += breath * 0.6;
+      pose.b[8][1] += breath * 0.5;
+
+      /* soft-follow integration */
+      cur.pitch = damp(cur.pitch, pitchT, 7, dt);
+      cur.squashV += (90 * (squashT - cur.squash) - 13 * cur.squashV) * dt;
+      cur.squash += cur.squashV * dt;
+      cur.headX = damp(cur.headX, pose.h[0], cur.headRate, dt);
+      cur.headY = damp(cur.headY, pose.h[1], cur.headRate, dt);
+      cur.headRot = damp(cur.headRot, pose.h[3], cur.headRate - 2, dt);
+      cur.earLV += (150 * (earT - cur.earL) - 11 * cur.earLV) * dt;
+      cur.earL += cur.earLV * dt;
+      cur.earRV += (165 * (earT * 0.85 - cur.earR) - 11.5 * cur.earRV) * dt;
+      cur.earR += cur.earRV * dt;
+      cur.lookX = damp(cur.lookX, lookXT, 14, dt);
+      cur.lookY = damp(cur.lookY, lookYT, 14, dt);
+      /* tail ribbon: each point chases the drawing's curve plus a
+         travelling wave, laggier toward the tip */
+      for (var ti = 0; ti < 5; ti++) {
+        var wave = (Math.sin(active * 2.4 - ti * 1.05) +
+                    0.35 * Math.sin(active * 3.7 - ti * 1.9 + 1.3)) *
+                   cur.tailAmp * ti * 0.42 +
+                   cur.tailSway * ti * 0.5;
+        tailPts[ti][0] = damp(tailPts[ti][0], pose.t[ti][0] + wave,
+                              (17 - ti * 2.4) * tailFollow, dt);
+        tailPts[ti][1] = damp(tailPts[ti][1],
+                              pose.t[ti][1] + wave * 0.35,
+                              (17 - ti * 2.4) * tailFollow, dt);
+      }
+
+      /* irregular blinking, with the occasional double-blink;
+         eyes stay shut while the paw is being licked */
+      var eyeScale = 1;
+      if (blinkStart < 0 && active >= nextBlink) blinkStart = active;
+      if (blinkStart >= 0) {
+        var bu = (active - blinkStart) / 0.26;
+        if (bu >= 1) {
+          blinkStart = -1;
+          nextBlink = active + (Math.random() < 0.22
+            ? 0.4 : 2.0 + Math.random() * 3.8);
+        } else {
+          var bw = Math.sin(Math.PI * bu);
+          eyeScale = 1 - 0.92 * bw * bw;
+        }
+      }
+      eyeScale *= 1 - 0.88 * lickNow;
+      eyeScale *= 1 - 0.8 * turnBlink;
+
+      var squashY = clamp(cur.squash, 0.93, 1.07);
+      var squashX = 1 / Math.sqrt(squashY); /* volume preserved */
+      setTransform(cat,
+        "translate(" + (pos.x - 0.35).toFixed(4) + "em," +
+        (pos.y - 0.48).toFixed(4) + "em) scaleX(" +
+        flip.toFixed(4) + ") scale(" + popScale.toFixed(4) + ")");
+      setOpacity(fig, popOpacity.toFixed(3));
+      setTransform(svg,
+        "rotate(" + cur.pitch.toFixed(2) + "deg) scale(" +
+        squashX.toFixed(4) + "," + squashY.toFixed(4) + ")");
+      setD(el.body, closedPath(pose.b));
+      setD(el.tail, tailPath());
+      LEGS.forEach(function (k) { setD(el[k], legPath(k)); });
+      el.pawFn.setAttribute("transform",
+        "translate(" + f2(pose.p.fn[0]) + " " + f2(pose.p.fn[1]) + ")");
+      el.pawFf.setAttribute("transform",
+        "translate(" + f2(pose.p.ff[0]) + " " + f2(pose.p.ff[1]) + ")");
+      el.pawBn.setAttribute("transform",
+        "translate(" + f2(pose.p.bn[0]) + " " + f2(pose.p.bn[1]) + ")");
+      el.pawBf.setAttribute("transform",
+        "translate(" + f2(pose.p.bf[0]) + " " + f2(pose.p.bf[1]) + ")");
+      el.head.setAttribute("transform",
+        "translate(" + f2(cur.headX) + " " + f2(cur.headY) +
+        ") rotate(" + f2(cur.headRot) + ") scale(" +
+        f2(pose.h[2] / 13.5) + ")");
+      setTransform(el.earL, "rotate(" + cur.earL.toFixed(2) + "deg)");
+      setTransform(el.earR, "rotate(" + cur.earR.toFixed(2) + "deg)");
+      var eyeTf = "translate(" + cur.lookX.toFixed(2) + "px," +
+        cur.lookY.toFixed(2) + "px) scaleY(" + eyeScale.toFixed(3) + ")";
+      setTransform(el.eye, eyeTf);
+      setTransform(el.eye2, eyeTf);
+      /* the front-facing features fade in as the head comes
+         round to the viewer; the profile muzzle fades out */
+      setOpacity(el.eye2, frontAmt.toFixed(3));
+      setOpacity(el.noseF, frontAmt.toFixed(3));
+      setOpacity(el.mouthF, frontAmt.toFixed(3));
+      setOpacity(el.whiskL, (frontAmt * 0.8).toFixed(3));
+      var sideFace = (1 - frontAmt * 0.92).toFixed(3);
+      setOpacity(el.nose, sideFace);
+      setOpacity(el.mouth, sideFace);
+      setOpacity(el.whiskR, "0.800");
+      setOpacity(el.tongue, (tongue * 0.95).toFixed(3));
+    }
+    raf = window.requestAnimationFrame(frame);
+
+    if (reducedMotion.addEventListener) {
+      reducedMotion.addEventListener("change", function (event) {
+        if (!event.matches || stopped) return;
+        stopped = true;
+        motionOn = false;
+        window.cancelAnimationFrame(raf);
+        cat.classList.remove("cat-live");
+        [cat, svg, fig, el.earL, el.earR, el.eye, el.eye2,
+         el.nose, el.mouth, el.whiskR, el.noseF, el.mouthF,
+         el.whiskL].forEach(function (elx) {
+          elx.style.transform = ""; elx._ct = "";
+          elx.style.opacity = ""; elx._co = "";
+        });
+        Object.keys(restD).forEach(function (k) {
+          el[k].setAttribute("d", restD[k]); el[k]._cd = "";
+        });
+        Object.keys(restPaws).forEach(function (k) {
+          el[k].setAttribute("transform", restPaws[k]);
+        });
+        el.head.setAttribute("transform", restHead);
+        el.tongue.style.opacity = "0";
+      });
+    }
+  })();
+
   /* The interaction and motion decisions live in Rust, compiled to
      WebAssembly in assets/portfolio.wasm: accordion state, easing
      curves (expo + spring), reveal progress and stagger timing, the
@@ -1135,12 +2380,8 @@
     measure();
     update();
 
-    /* pause the hero vignette's breathing while it is off screen */
-    if (motionOn && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        hero.classList.toggle("hero-paused", !entries[0].isIntersecting);
-      }).observe(hero);
-    }
+    /* hero pause (off screen / tab hidden) is wired up top, so it
+       also covers the cat even if the Rust core never loads */
   }
 
   /* -------- hero reveal: letters one by one, AHMAD from the left, --------
